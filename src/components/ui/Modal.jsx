@@ -34,7 +34,7 @@ export default function Modal({ title, subtitle, actions, onClose, onKeyDown, wi
         initial={{ opacity: 0, y: 24, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: dur.base, ease }}
-        className={`mx-auto flex max-h-full w-full flex-col overflow-hidden rounded-3xl bg-white text-ink-deep ${wide ? 'max-w-6xl' : 'max-w-5xl'}`}
+        className={`mx-auto flex max-h-full w-full flex-col overflow-hidden rounded-3xl bg-surface text-ink ${wide ? 'max-w-6xl' : 'max-w-5xl'}`}
       >
         <header className="flex flex-wrap items-start gap-x-4 gap-y-2 border-b border-mist p-5 md:flex-nowrap md:p-6">
           <div className="min-w-0 flex-1 basis-0">

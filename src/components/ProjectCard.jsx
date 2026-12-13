@@ -27,7 +27,7 @@ export default function ProjectCard({ project: p, index, total, onOpen }) {
     <li ref={wrapRef} className={`pb-8 md:pb-0 ${last ? '' : 'md:min-h-[88vh]'}`}>
       <motion.article
         style={{ top: 96 + index * 14, ...(desktop && !reduce ? { scale } : null) }}
-        className="group origin-top overflow-hidden rounded-3xl border border-mist bg-white md:sticky"
+        className="group origin-top overflow-hidden rounded-3xl border border-mist bg-surface md:sticky"
       >
         <div className="grid md:grid-cols-12">
           <div className={`relative aspect-[16/10] md:col-span-7 md:aspect-auto md:min-h-[26rem] ${flip ? 'md:order-2' : ''}`}>
@@ -43,7 +43,7 @@ export default function ProjectCard({ project: p, index, total, onOpen }) {
               aria-label={t('project.open', { title: p.title, n: count })}
               className="absolute inset-0 z-10 cursor-zoom-in"
             />
-            <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-md bg-white/95 px-2.5 py-1 text-sm font-medium text-ink">
+            <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-md bg-canvas/80 px-2.5 py-1 text-sm font-medium text-ink backdrop-blur-md">
               {count > 1 ? t(onlyPhotos ? 'project.viewPhotos' : 'project.viewMedia', { n: count }) : t('project.viewOne')}
             </span>
           </div>

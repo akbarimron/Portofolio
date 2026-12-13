@@ -15,7 +15,7 @@ export default function Research() {
   const secret = research.filter((r) => r.confidential)
 
   const renderMain = (m, wide) => (
-    <Reveal as="article" key={m.id} className={`group overflow-hidden rounded-3xl border border-mist bg-white ${wide ? 'lg:col-span-12' : 'lg:col-span-8'}`}>
+    <Reveal as="article" key={m.id} className={`group overflow-hidden rounded-3xl border border-mist bg-surface ${wide ? 'lg:col-span-12' : 'lg:col-span-8'}`}>
       <div className="grid md:grid-cols-2">
         <div className={`relative aspect-[4/3] md:aspect-auto md:min-h-[24rem] ${wide ? 'md:order-2' : ''}`}>
           <SafeImage
@@ -30,7 +30,7 @@ export default function Research() {
             aria-label={t('project.openPhotos', { title: m.title, n: m.shots.length })}
             className="absolute inset-0 z-10 cursor-zoom-in"
           />
-          <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-md bg-white/95 px-2.5 py-1 text-sm font-medium text-ink">
+          <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-md bg-canvas/80 px-2.5 py-1 text-sm font-medium text-ink backdrop-blur-md">
             {t('project.viewPhotos', { n: m.shots.length })}
           </span>
         </div>
@@ -62,13 +62,13 @@ export default function Research() {
           {renderMain(main, false)}
 
           {secret.map((r, i) => (
-            <Reveal as="article" key={r.id} delay={0.1 + i * 0.06} className="on-dark flex flex-col justify-between rounded-3xl bg-ink p-8 text-canvas lg:col-span-4">
+            <Reveal as="article" key={r.id} delay={0.1 + i * 0.06} className="flex flex-col justify-between rounded-3xl border border-mist bg-elev p-8 text-ink lg:col-span-4">
               <div>
                 <p className="text-sm font-medium text-sky">{r.role}</p>
                 <h3 className="mt-1 text-2xl font-semibold leading-tight">{r.title}</h3>
-                <p className="mt-4 leading-relaxed text-mist">{r.text}</p>
+                <p className="mt-4 leading-relaxed text-body">{r.text}</p>
               </div>
-              <p className="mt-10 border-t border-canvas/20 pt-4 text-sm text-mist">{t('research.unpublished')}</p>
+              <p className="mt-10 border-t border-mist pt-4 text-sm text-body">{t('research.unpublished')}</p>
             </Reveal>
           ))}
 

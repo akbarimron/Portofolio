@@ -1,20 +1,25 @@
 @import "tailwindcss";
 @import "@fontsource-variable/outfit";
 
-/* Palette from DESIGN.md: navy carries weight, royal is the single accent,
-   ice/mist are neutrals. Sky is reserved for the 3D scene and dark sections. */
+/* Dark cinematic palette. Names are kept from the first design so every component
+   keeps working: `canvas` is the page, `ink` is the main text (and light buttons),
+   `royal` is the single ember accent taken from the IBAF jersey red, `sky` is the
+   cool periwinkle used for secondary labels. `ink-deep` stays the darkest tone for
+   media wells and the modal backdrop. */
 @theme {
   --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
-  --color-canvas: #f9fbff;
-  --color-ice: #e8f2fe;
-  --color-mist: #d0e4fe;
-  --color-ink: #091f5c;
-  --color-ink-deep: #000b35;
-  --color-royal: #334daf;
-  --color-sky: #7096d1;
-  --color-body: #454650;
-  --color-error-text: #b3261e;
-  --color-hint: #6b6c78; /* placeholders: 5.2:1 on white */
+  --color-canvas: #070a17;
+  --color-ice: #0d1226;
+  --color-surface: #0f1430;
+  --color-elev: #141b3d;
+  --color-mist: #232b4f;
+  --color-ink: #eef1ff;
+  --color-ink-deep: #03050d;
+  --color-royal: #ff6a3d;
+  --color-sky: #9fb4ff;
+  --color-body: #a9b0cf;
+  --color-error-text: #ff8a80;
+  --color-hint: #8088a8;
   --ease-emph: cubic-bezier(0.05, 0.7, 0.1, 1);
 }
 
@@ -43,20 +48,40 @@
   html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   body {
     background: var(--color-canvas);
-    color: var(--color-ink-deep);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
-  ::selection { background: var(--color-royal); color: #fff; }
+  ::selection { background: var(--color-royal); color: var(--color-canvas); }
+  /* film grain over the whole page: one tiny SVG noise tile, never repainted */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
   :focus-visible {
     outline: 2px solid var(--color-royal);
     outline-offset: 3px;
     border-radius: 4px;
   }
-  .on-dark :focus-visible { outline-color: var(--color-mist); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   }
+}
+
+/* Soft ember/periwinkle glow used behind section headings and panels. */
+@utility glow-ember {
+  background-image: radial-gradient(60% 60% at 50% 0%, rgb(255 106 61 / 0.14), transparent 70%);
+}
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--color-ink) 20%, #ffb08f 55%, var(--color-royal) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

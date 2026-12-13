@@ -35,18 +35,18 @@ export default function Honors() {
         </div>
 
         <div className="lg:col-span-8">
-          <Reveal as="article" className="on-dark relative rounded-2xl bg-ink p-8 text-canvas md:p-10">
+          <Reveal as="article" className="relative overflow-hidden rounded-2xl border border-royal/30 bg-elev p-8 text-ink shadow-[0_30px_80px_-40px_rgba(255,106,61,0.45)] md:p-10">
             <p className="text-sm font-medium text-sky">{f.level}, {f.year}</p>
             <h3 className="mt-3 text-2xl font-semibold leading-snug md:text-3xl">{f.title}</h3>
-            <p className="mt-2 text-mist">{f.sub}</p>
-            <p className="mt-5 max-w-2xl leading-relaxed text-mist">{f.text}</p>
+            <p className="mt-2 text-body">{f.sub}</p>
+            <p className="mt-5 max-w-2xl leading-relaxed text-body">{f.text}</p>
             <p className="mt-5 text-sm font-medium underline decoration-sky decoration-2 underline-offset-4">{t('detail.view')}</p>
             <Open item={f} onOpen={setOpen} />
           </Reveal>
 
           <ol className="mt-4">
             {awards.map((a, i) => (
-              <Reveal as="li" key={a.id} delay={at(i)} className="group relative grid gap-x-8 gap-y-2 border-b border-mist py-8 transition-colors hover:bg-white/60 md:grid-cols-[7rem_1fr] md:px-3">
+              <Reveal as="li" key={a.id} delay={at(i)} className="group relative grid gap-x-8 gap-y-2 border-b border-mist py-8 transition-colors hover:bg-ice md:grid-cols-[7rem_1fr] md:px-3">
                 <p className="text-5xl font-semibold tabular-nums text-royal transition-transform duration-300 group-hover:-translate-y-1">{a.year}</p>
                 <div>
                   <p className="text-sm font-medium text-body">{a.level}</p>

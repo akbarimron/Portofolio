@@ -35,6 +35,7 @@ export const projects = [
   },
   {
     id: 'palta67',
+    kind: 'game',
     title: 'PALTA67 — Anti-Gambling EduSim',
     role: 'Game Programmer & Systems Designer',
     period: 'Nov 2026',
@@ -170,6 +171,7 @@ export const projects = [
   },
   {
     id: 'room404',
+    kind: 'game',
     title: 'Room404',
     role: 'Game developer',
     text: 'Game horor first-person untuk proyek kuliah OOP. Pemain menyusuri lorong asrama yang gelap untuk mengumpulkan tiga boneka voodoo, lalu kembali ke pintu depan untuk kabur.',
@@ -194,6 +196,7 @@ export const projects = [
   },
   {
     id: 'multiverse',
+    kind: 'game',
     title: 'Lost in MultiverseRPG',
     role: 'Game developer',
     text: 'RPG board-crawler 2D bergaya piksel 16-bit. Pemain terlempar ke multiverse yang memelintir jalanan kota menjadi papan petualangan penuh zombi sekolah, iblis, dan kejadian ganjil, lalu harus bertahan dan mencari jalan pulang.',
@@ -218,6 +221,7 @@ export const projects = [
   },
   {
     id: 'grimoire',
+    kind: 'game',
     title: "Grimoire's Aegis: The Scholar Knight",
     role: 'Lead Programmer',
     period: 'Pengembangan Alat Permainan Edukatif, Kelompok 3',
@@ -246,6 +250,7 @@ export const projects = [
   },
   {
     id: 'aragonica',
+    kind: 'game',
     title: 'ARAGONICA EXPEDITION',
     role: 'Game developer, IoT gamepad',
     period: 'Juara 1 Learning Innovation, IMPACT 2026',

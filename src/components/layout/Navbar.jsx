@@ -1,18 +1,26 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import useActiveSection from '../../hooks/useActiveSection'
 import { useLang } from '../../i18n/context'
 import LanguageSwitch from './LanguageSwitch'
 import { MenuIcon, CloseIcon } from '../ui/Icons'
-import { nav, sectionIds } from '../../data/nav'
+import Link from '../ui/Link'
+import { nav, homeSections } from '../../data/nav'
+import { usePath } from '../../lib/router'
 import { ease, dur } from '../../lib/motion'
 
-// The navbar is the one glass surface on the page (backdrop blur), so it
+// The navbar is clear over the opening frame and glass once scrolled, so it
 // stays readable over the hero scene while everything else is solid.
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const active = useActiveSection(sectionIds)
+  const path = usePath()
+  const section = useActiveSection(homeSections, path)
+  const isActive = (n) => (n.page ? path === n.page : path === '/' && section === n.section)
   const { t } = useLang()
+  // over the opening frame the bar is borderless and clear; it becomes glass once scrolled
+  const { scrollY } = useScroll()
+  const [solid, setSolid] = useState(false)
+  useMotionValueEvent(scrollY, 'change', (v) => setSolid(v > 40))
 
   useEffect(() => {
     if (!open) return
@@ -23,28 +31,28 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5">
-      <div className="relative mx-auto flex h-14 max-w-[1320px] items-center justify-between rounded-2xl border border-mist/80 bg-canvas/90 px-4 backdrop-blur-xl">
-        <a href="#top" className="font-semibold tracking-tight">
+      <div className={`relative mx-auto flex h-14 max-w-[1320px] items-center justify-between rounded-2xl border px-4 transition-[background-color,border-color] duration-300 ${solid || open ? 'border-mist/80 bg-canvas/75 backdrop-blur-xl' : 'border-transparent bg-transparent'}`}>
+        <Link to="/" className="text-lg font-bold tracking-tight text-ink">
           Akbar <span className="text-royal">Imron</span>
-        </a>
+        </Link>
 
-        <nav aria-label={t('nav.main')} className="hidden items-center gap-1 xl:flex">
+        <nav aria-label={t('nav.main')} className="hidden items-center gap-1 lg:flex">
           {nav.map((n) => (
-            <a
-              key={n.id}
-              href={`#${n.id}`}
-              aria-current={active === n.id ? 'true' : undefined}
-              className={`relative isolate rounded-lg px-3 py-2 text-sm transition-colors ${active === n.id ? 'text-ink' : 'text-body hover:text-ink'}`}
+            <Link
+              key={n.key}
+              to={n.to}
+              aria-current={isActive(n) ? (n.page ? 'page' : 'true') : undefined}
+              className={`relative isolate rounded-lg px-3 py-2 text-sm transition-colors ${isActive(n) ? 'text-ink' : 'text-body hover:text-ink'}`}
             >
-              {active === n.id && (
+              {isActive(n) && (
                 <motion.span
                   layoutId="nav-active"
                   transition={{ duration: dur.base, ease }}
                   className="absolute inset-0 -z-10 rounded-lg bg-ice"
                 />
               )}
-              {t(`nav.${n.id}`)}
-            </a>
+              {t(`nav.${n.key}`)}
+            </Link>
           ))}
         </nav>
 
@@ -52,7 +60,7 @@ export default function Navbar() {
           <LanguageSwitch />
           <a
             href="#contact"
-            className="rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-canvas transition-colors hover:bg-royal sm:px-5"
+            className="rounded-full bg-royal px-4 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-ink sm:px-5"
           >
             {t('nav.contact')}
           </a>
@@ -62,7 +70,7 @@ export default function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
-            className="grid size-11 place-items-center rounded-lg text-ink hover:bg-ice xl:hidden"
+            className="grid size-11 place-items-center rounded-lg text-ink hover:bg-ice lg:hidden"
           >
             {open ? <CloseIcon /> : <MenuIcon />}
           </button>
@@ -77,17 +85,17 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: dur.quick, ease }}
-              className="absolute inset-x-0 top-full mt-2 rounded-2xl border border-mist bg-canvas p-2 xl:hidden"
+              className="absolute inset-x-0 top-full mt-2 rounded-2xl border border-mist bg-canvas p-2 lg:hidden"
             >
               {nav.map((n) => (
-                <a
-                  key={n.id}
-                  href={`#${n.id}`}
+                <Link
+                  key={n.key}
+                  to={n.to}
                   onClick={() => setOpen(false)}
-                  className={`block rounded-lg px-4 py-3 text-base ${active === n.id ? 'bg-ice text-ink' : 'text-body'}`}
+                  className={`block rounded-lg px-4 py-3 text-base ${isActive(n) ? 'bg-ice text-ink' : 'text-body'}`}
                 >
-                  {t(`nav.${n.id}`)}
-                </a>
+                  {t(`nav.${n.key}`)}
+                </Link>
               ))}
             </motion.nav>
           )}

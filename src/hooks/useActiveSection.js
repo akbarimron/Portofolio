@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 
 // Returns the id of the section crossing the middle of the viewport.
-export default function useActiveSection(ids) {
+// `page` re-runs the observer after a page change mounts a new set of sections.
+export default function useActiveSection(ids, page) {
   const [active, setActive] = useState(null)
 
   useEffect(() => {
@@ -14,7 +15,7 @@ export default function useActiveSection(ids) {
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [ids])
+  }, [ids, page])
 
   return active
 }

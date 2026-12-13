@@ -1,15 +1,11 @@
-// Setiap id harus punya section dengan id yang sama di halaman.
-// Label tampil diambil dari i18n/ui.*.js dengan kunci `nav.<id>`.
+// Menu utama. `to` = halaman (+ #section). Label dari i18n/ui.*.js dengan kunci `nav.<key>`.
+// `section` = id section di beranda yang menyalakan menu itu saat sedang terlihat.
 export const nav = [
-  { id: 'about' },
-  { id: 'academic' },
-  { id: 'experience' },
-  { id: 'honors' },
-  { id: 'research' },
-  { id: 'projects' },
-  { id: 'creative' },
-  { id: 'stack' },
-  { id: 'documents' },
+  { key: 'apps', to: '/#projects', section: 'projects' },
+  { key: 'games', to: '/#games', section: 'games' },
+  { key: 'works', to: '/karya', page: '/karya' },
+  { key: 'college', to: '/kuliah', page: '/kuliah' },
+  { key: 'documents', to: '/#documents', section: 'documents' },
 ]
 
-export const sectionIds = [...nav.map((n) => n.id), 'contact']
+export const homeSections = nav.filter((n) => n.section).map((n) => n.section)

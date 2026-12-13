@@ -4,7 +4,7 @@ import { useLang } from '../i18n/context'
 
 const CATEGORIES = ['Web & Software', 'Motion & Video', '3D']
 const field =
-  'w-full rounded-lg border border-mist bg-white px-4 py-3 text-base text-ink-deep placeholder:text-hint focus-visible:border-royal'
+  'w-full rounded-lg border border-mist bg-surface px-4 py-3 text-base text-ink placeholder:text-hint focus-visible:border-royal'
 
 // returns i18n keys, not text, so an error already on screen follows a language switch
 function validate({ name, email, message }) {
@@ -70,7 +70,7 @@ export default function ContactForm() {
   const aria = (id) => ({ 'aria-invalid': !!errors[id], 'aria-describedby': errors[id] ? `${id}-err` : undefined })
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-5 rounded-2xl bg-canvas p-6 text-ink-deep md:p-8">
+    <form onSubmit={submit} noValidate className="space-y-5 rounded-2xl border border-mist bg-surface/80 p-6 text-ink backdrop-blur-xl md:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-1.5 block text-sm font-medium">{t('form.name')}</label>
@@ -94,7 +94,7 @@ export default function ContactForm() {
               role="radio"
               aria-checked={category === c}
               onClick={() => setCategory(c)}
-              className={`min-h-11 rounded-lg border px-2 text-sm font-medium transition-colors ${category === c ? 'border-ink bg-ink text-canvas' : 'border-mist bg-white text-body hover:border-royal hover:text-ink'}`}
+              className={`min-h-11 rounded-lg border px-2 text-sm font-medium transition-colors ${category === c ? 'border-ink bg-ink text-canvas' : 'border-mist bg-surface text-body hover:border-royal hover:text-ink'}`}
             >
               {c}
             </button>
@@ -119,12 +119,12 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="min-h-12 w-full rounded-full bg-ink font-medium text-canvas transition-colors hover:bg-royal disabled:cursor-wait disabled:opacity-70"
+        className="min-h-12 w-full rounded-full bg-royal font-semibold text-canvas transition-colors hover:bg-ink disabled:cursor-wait disabled:opacity-70"
       >
         {status === 'sending' ? t('form.sending') : t('form.submit')}
       </button>
       <p aria-live="polite" className="text-sm leading-relaxed text-body">
-        {status === 'sent' && <span className="font-medium text-ink-deep">{t('form.done')}</span>}
+        {status === 'sent' && <span className="font-medium text-ink">{t('form.done')}</span>}
         {status === 'fallback' && links && (
           <>
             {t('form.fail')}{' '}

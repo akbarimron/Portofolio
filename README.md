@@ -1,6 +1,22 @@
 # Portofolio Muhamad Akbar Imron
 
-React 19 + Vite + Tailwind v4. Animasi dengan `motion`, karakter 3D dengan `three` + `@react-three/fiber`. Tanpa backend.
+React 19 + Vite + Tailwind v4. Animasi dengan `motion`, scene dan karakter 3D dengan `three` + `@react-three/fiber`. Satu backend kecil untuk form kontak (`server/`).
+
+## Halaman
+
+| Alamat | Isi |
+| --- | --- |
+| `/` | Hero 3D, Tentang, **Aplikasi & Web**, **Game**, Teknologi, pintu ke halaman lain, CV, Kontak |
+| `/karya` | Karya kreatif per jenis: Video Sinematik, 3D, Motion Graphic, Desain Grafis |
+| `/kuliah` | Akademik, Organisasi & Asistensi, Prestasi, Penelitian Dosen |
+
+Router-nya kecil dan tanpa library (`src/lib/router.js`); Caddy sudah menjawab alamat apa pun dengan `index.html`, jadi `/karya` bisa dibuka langsung atau dibagikan. Proyek dengan `kind: 'game'` di `src/data/projects.js` masuk ke section Game, sisanya ke Aplikasi & Web. Menu ada di `src/data/nav.js`.
+
+## Tampilan 3D
+
+- Tema gelap sinematik: token warna di `src/index.css` (`canvas` latar, `ink` teks, `royal` aksen ember, `sky` periwinkle).
+- Hero empat lapis: scene three.js real-time (`src/components/three/HeroScene.jsx`), nama raksasa, karakter 3D (`public/hero/akbar-3d.webp`, dibuat dengan Nano Banana 3 dari foto Anda), lalu objek dekat lensa. Semua bergerak mengikuti kursor dan scroll.
+- Scene yang sama dipakai di judul halaman `/karya` dan `/kuliah` serta di Kontak. Kanvas baru dimuat saat terlihat dan berhenti saat keluar layar.
 
 ## Menjalankan
 
@@ -58,7 +74,9 @@ File CV dan Portfolio Anda sudah terpasang di folder itu. Tombol **Pratinjau** (
 
 ## Form kontak
 
-Tidak ada backend. Tombol "Buka di Gmail, tinggal kirim" membuka jendela tulis Gmail yang sudah tertuju ke `akbarimrons@gmail.com`, lengkap dengan subjek dan isi pesan. Pengunjung hanya menekan Kirim dari akun Gmail mereka sendiri. Untuk yang tidak memakai Gmail, tersedia tautan cadangan ke aplikasi email (`mailto:`). Alamat email diubah di `src/data/profile.js`.
+Form mengirim `POST /api/contact`. Di server sendiri (hibareit.my.id) Caddy meneruskannya ke container `contact` (`server/contact-server.mjs` + `server/Dockerfile`), yang memakai handler `api/contact.js` (validasi, kolom jebakan bot, kirim lewat Gmail) dan membatasi 5 pesan per 10 menit per IP.
+
+Kredensial ada di `/opt/stacks/portfolio/contact.env` (contoh: `contact.env.example`): `GMAIL_USER`, `GMAIL_APP_PASSWORD` (App Password Google, bukan kata sandi akun), dan opsional `CONTACT_TO`. Tanpa kredensial, atau bila pengiriman gagal, pengunjung otomatis mendapat tombol "Buka Gmail" dan tautan `mailto:` yang sudah terisi, jadi pesan tidak hilang. Alamat yang tampil di halaman diubah di `src/data/profile.js`.
 
 ## Karya kreatif: menambah video
 

@@ -32,7 +32,7 @@ function Stage({ item, thumb }) {
           loading="lazy"
           allow="encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
-          className="h-[68vh] max-h-[720px] min-h-[480px] w-full max-w-[420px] rounded-lg border-0 bg-white"
+          className="h-[68vh] max-h-[720px] min-h-[480px] w-full max-w-[420px] rounded-lg border-0 bg-surface"
         />
       </div>
     )
@@ -130,10 +130,10 @@ function Showcase({ item, thumb }) {
 }
 
 // Creative gallery: pick a category with the tabs, then pick a work from the list.
-export default function CreativeDialog({ categories, initialId, onClose }) {
+export default function CreativeDialog({ categories, initialId, initialIndex = 0, onClose }) {
   const { t } = useLang()
   const [catId, setCatId] = useState(initialId)
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(initialIndex)
   const cat = categories.find((c) => c.id === catId)
   const item = cat.items[index]
   const thumb = useMemo(() => thumbOf(cat, item, index), [cat, item, index])
@@ -172,7 +172,7 @@ export default function CreativeDialog({ categories, initialId, onClose }) {
               role="tab"
               aria-selected={c.id === catId}
               onClick={() => pick(c.id)}
-              className={`min-h-11 rounded-full border px-5 text-sm font-medium transition-colors ${c.id === catId ? 'border-ink bg-ink text-canvas' : 'border-mist bg-white text-body hover:border-royal hover:text-ink'}`}
+              className={`min-h-11 rounded-full border px-5 text-sm font-medium transition-colors ${c.id === catId ? 'border-ink bg-ink text-canvas' : 'border-mist bg-surface text-body hover:border-royal hover:text-ink'}`}
             >
               {c.title} <span className="tabular-nums opacity-70">{count(c)}</span>
             </button>

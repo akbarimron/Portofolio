@@ -2,6 +2,8 @@ import { useRef } from 'react'
 import Hero from './Hero'
 import About from './About'
 import MascotLayer from '../components/MascotLayer'
+import Marquee from '../components/Marquee'
+import Reveal from '../components/ui/Reveal'
 import useStickyBottom from '../hooks/useStickyBottom'
 
 // Hero and About as one stacked pair. The hero scrolls until its bottom meets
@@ -20,7 +22,8 @@ export default function Landing() {
       </div>
 
       {/* the shadow is the elevation cue: this layer sits above the hero */}
-      <div className="relative z-10 rounded-t-[2.5rem] bg-white shadow-[0_-24px_60px_-24px_rgba(9,31,92,0.28)]">
+      <div className="relative z-10 rounded-t-[2.5rem] border-t border-mist bg-canvas shadow-[0_-40px_80px_-30px_rgba(0,0,0,0.8)]">
+        <Reveal className="pt-10"><Marquee /></Reveal>
         <About />
       </div>
     </div>

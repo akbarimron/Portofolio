@@ -30,7 +30,7 @@ export default function Experience() {
                   <motion.span
                     layoutId="filter-active"
                     transition={{ duration: dur.base, ease }}
-                    className="absolute inset-0 -z-10 rounded-lg bg-white shadow-sm"
+                    className="absolute inset-0 -z-10 rounded-lg bg-elev shadow-sm"
                   />
                 )}
                 {f.label}

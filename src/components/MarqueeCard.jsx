@@ -16,7 +16,7 @@ export default function MarqueeCard({ card, copy = false }) {
           eager
           className="absolute inset-0"
         />
-        <span className="absolute bottom-3 left-3 rounded-md bg-white/95 px-2.5 py-1 text-sm font-medium text-ink">
+        <span className="absolute bottom-3 left-3 rounded-md bg-canvas/80 px-2.5 py-1 text-sm font-medium text-ink backdrop-blur-md">
           {card.label}
         </span>
       </div>
