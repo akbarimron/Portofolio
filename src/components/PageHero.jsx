@@ -24,7 +24,7 @@ export default function PageHero({ title, intro, jumps = [] }) {
 
   return (
     <section ref={ref} className="relative isolate flex min-h-[78dvh] items-end overflow-hidden pb-16 pt-36">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_50%_100%,rgb(255_106_61/0.22),transparent_70%),radial-gradient(40%_50%_at_10%_10%,rgb(159_180_255/0.14),transparent_70%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_50%_100%,rgb(255_120_50/0.22),transparent_70%),radial-gradient(40%_50%_at_10%_10%,rgb(255_196_61/0.2),transparent_70%)]" />
       <SceneLayer layer="page" input={input} watch={ref} className="opacity-90" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-canvas to-transparent" />
 

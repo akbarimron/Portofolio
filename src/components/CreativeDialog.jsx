@@ -5,7 +5,7 @@ import { ExternalIcon } from './ui/Icons'
 import { images } from '../data/images'
 import { useLang } from '../i18n/context'
 import { thumbOf } from '../data/covers'
-import { toEmbed } from '../lib/embed'
+import { autoplay, toEmbed } from '../lib/embed'
 
 const PORTFOLIO_PDF = '/docs/Portfolio-Muhamad-Akbar-Imron.pdf'
 // portrait pictures (posters, character sheets) get a tall frame instead of 16:9
@@ -40,10 +40,10 @@ function Stage({ item, thumb }) {
   if (embed) {
     return (
       <iframe
-        src={embed.src}
+        src={autoplay(embed.src)}
         title={item.title}
-        loading="lazy"
-        allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen
         className="aspect-video w-full rounded-xl border-0 bg-ink-deep"
       />

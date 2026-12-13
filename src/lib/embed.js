@@ -2,8 +2,15 @@
 // Hasil: { kind: 'video' | 'tall', src, poster? } atau null jika situs tidak dikenali.
 //   video = bingkai 16:9 (YouTube, Vimeo, Google Drive)
 //   tall  = bingkai potret (Instagram, TikTok)
+// rel=0: suggestions only from the same channel; playsinline: no forced fullscreen on iPhone.
+// `origin` tells YouTube which site embeds the player: without it (and without a Referer
+// header, which some in-app and privacy browsers strip) the player shows "Error 153".
+const origin = typeof window === 'undefined' ? '' : `&origin=${encodeURIComponent(window.location.origin)}`
 const yt = (id) =>
-  id ? { kind: 'video', src: `https://www.youtube.com/embed/${id}`, poster: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` } : null
+  id ? { kind: 'video', id, src: `https://www.youtube.com/embed/${id}?rel=0&playsinline=1${origin}`, poster: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, watch: `https://www.youtube.com/watch?v=${id}` } : null
+
+// The embed URL that starts playing at once (used after the visitor clicked a work).
+export const autoplay = (src) => src + (src.includes('?') ? '&' : '?') + 'autoplay=1'
 
 export function toEmbed(raw) {
   if (!raw) return null

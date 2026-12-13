@@ -45,10 +45,10 @@ export default function Explore() {
                   </div>
                   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-deep via-ink-deep/75 to-ink-deep/20" />
                   <div className="relative [transform:translateZ(40px)]">
-                    <p className="text-sm font-medium text-sky">{d.meta}</p>
-                    <h3 className="mt-2 text-4xl font-bold tracking-tight text-ink md:text-5xl">{d.title}</h3>
-                    <p className="mt-4 max-w-md leading-relaxed text-body">{d.text}</p>
-                    <p className="mt-6 inline-flex items-center gap-2 font-semibold text-royal">
+                    <p className="text-sm font-medium text-paper/80">{d.meta}</p>
+                    <h3 className="mt-2 text-4xl font-bold tracking-tight text-paper md:text-5xl">{d.title}</h3>
+                    <p className="mt-4 max-w-md leading-relaxed text-paper/80">{d.text}</p>
+                    <p className="mt-6 inline-flex items-center gap-2 font-semibold text-[#ff8a5c]">
                       {t('explore.open')} <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </p>
                   </div>

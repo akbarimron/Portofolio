@@ -35,7 +35,7 @@ export default function Honors() {
         </div>
 
         <div className="lg:col-span-8">
-          <Reveal as="article" className="relative overflow-hidden rounded-2xl border border-royal/30 bg-elev p-8 text-ink shadow-[0_30px_80px_-40px_rgba(255,106,61,0.45)] md:p-10">
+          <Reveal as="article" className="relative overflow-hidden rounded-2xl border border-royal/30 bg-elev p-8 text-ink shadow-[0_30px_80px_-40px_rgba(210,60,7,0.25)] md:p-10">
             <p className="text-sm font-medium text-sky">{f.level}, {f.year}</p>
             <h3 className="mt-3 text-2xl font-semibold leading-snug md:text-3xl">{f.title}</h3>
             <p className="mt-2 text-body">{f.sub}</p>

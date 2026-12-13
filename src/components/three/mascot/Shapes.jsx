@@ -7,7 +7,7 @@ import { useFrame } from '@react-three/fiber'
 //  the cut line (it hides the edge where the bust is clipped), an orbit ring with
 //  three dots that circle the platform, and a few shapes that bob and spin.
 // Units: 1 = 100px. `state` is written every frame by Mascot: {x, y, show, k}.
-const C = { mist: '#232b4f', ink: '#141b3d', royal: '#ff6a3d', sky: '#9fb4ff', ice: '#eef1ff' }
+const C = { mist: '#e7dfd3', ink: '#1b1611', royal: '#d23c07', sky: '#c2185b', ice: '#fbf9f5' }
 const BACK = 3
 const MID = 10 // the mascot itself
 const FRONT = 20

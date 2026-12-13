@@ -3,18 +3,21 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import KnowledgeGraph from './KnowledgeGraph'
 
 // Real-time 3D layers for the hero (and the contact finale).
-//  back:   chrome, glass and ember objects floating around the title + a dust field
+//  back:   chrome, glass and ember objects around the title, an Obsidian-style
+//          knowledge graph of the skills behind them, and a dust field
 //  front:  two large out-of-focus objects close to the lens at the bottom corners
 //  finale: a calmer version of `back` for the contact section
 // Pointer and scroll are read from refs owned by the caller, so the canvases never
 // need pointer events (they stay click-through) and React never re-renders per frame.
 
-const EMBER = '#ff6a3d'
-const SKY = '#9fb4ff'
-const CHROME = '#d7dcf2'
-const NAVY = '#141b3d'
+const EMBER = '#ff5a1f'
+const SKY = '#ff5c93' // pink glass and fill light (no blue in this palette)
+const CHROME = '#efe6dc'
+const NAVY = '#2a211a' // dark keycap
+const DUST = '#b9a48f'
 
 function Environment() {
   const { gl, scene } = useThree()
@@ -22,7 +25,7 @@ function Environment() {
     const pm = new THREE.PMREMGenerator(gl)
     const rt = pm.fromScene(new RoomEnvironment(), 0.04)
     scene.environment = rt.texture
-    scene.environmentIntensity = 0.55
+    scene.environmentIntensity = 0.95
     return () => {
       scene.environment = null
       rt.dispose()
@@ -71,7 +74,7 @@ function Dust({ count = 520, input }) {
   })
   return (
     <points ref={ref} geometry={geo}>
-      <pointsMaterial color={SKY} size={0.035} sizeAttenuation transparent opacity={0.7} depthWrite={false} />
+      <pointsMaterial color={DUST} size={0.035} sizeAttenuation transparent opacity={0.6} depthWrite={false} />
     </points>
   )
 }
@@ -154,13 +157,10 @@ function BackObjects({ input, layout = 'center' }) {
           <meshStandardMaterial color={CHROME} metalness={1} roughness={0.05} />
         </mesh>
       </Floater>
-      {/* far wireframe shell gives the void a sense of scale */}
-      <Floater position={[0, 0.6, -14]} spin={[0.02, 0.04, 0]} bob={0.1} depth={0.4} input={input}>
-        <mesh scale={6.5}>
-          <icosahedronGeometry args={[1, 1]} />
-          <meshBasicMaterial color={SKY} wireframe transparent opacity={0.08} />
-        </mesh>
-      </Floater>
+      {/* the skill graph sits far behind everything, like the void's own map */}
+      {layout === 'right'
+        ? <KnowledgeGraph input={input} position={[6.8, 1.8, -12]} scale={0.8} labelOpacity={0.55} />
+        : <KnowledgeGraph input={input} position={[0, 2.8, -13]} scale={1.45} labelOpacity={0.42} />}
     </>
   )
 }
@@ -188,10 +188,10 @@ function FrontObjects({ input }) {
 function Lights() {
   return (
     <>
-      <ambientLight intensity={0.25} />
+      <ambientLight intensity={0.7} />
       <pointLight position={[7, 1, 4]} intensity={120} color={EMBER} />
       <pointLight position={[-7, 3, 3]} intensity={90} color={SKY} />
-      <directionalLight position={[0, 6, 6]} intensity={0.8} />
+      <directionalLight position={[0, 6, 6]} intensity={1.6} />
     </>
   )
 }

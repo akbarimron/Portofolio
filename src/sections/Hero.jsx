@@ -53,7 +53,7 @@ export default function Hero() {
   return (
     <section id="top" ref={ref} className="relative isolate h-dvh min-h-[600px] overflow-hidden bg-canvas">
       {/* light: ember bloom behind the character, cool wash top-left */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(42%_48%_at_50%_78%,rgb(255_106_61/0.32),transparent_70%),radial-gradient(40%_50%_at_12%_18%,rgb(159_180_255/0.16),transparent_70%),radial-gradient(60%_60%_at_88%_10%,rgb(51_77_175/0.22),transparent_70%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(42%_48%_at_50%_78%,rgb(255_120_50/0.30),transparent_70%),radial-gradient(40%_50%_at_12%_18%,rgb(255_196_61/0.22),transparent_70%),radial-gradient(50%_55%_at_88%_12%,rgb(255_79_139/0.14),transparent_70%)]" />
 
       <SceneLayer layer="back" input={input} watch={ref} />
 
@@ -77,7 +77,7 @@ export default function Hero() {
           sizes="(min-width: 768px) 70vh, 90vw"
           alt={t('hero.characterAlt', { name: `${profile.first} ${profile.last}` })}
           fetchPriority="high"
-          className="h-[min(66dvh,40rem)] w-auto max-w-none [mask-image:linear-gradient(to_bottom,black_78%,transparent)] drop-shadow-[18px_0_40px_rgb(255_106_61/0.35)] md:h-[min(76dvh,56rem)]"
+          className="h-[min(66dvh,40rem)] w-auto max-w-none [mask-image:linear-gradient(to_bottom,black_78%,transparent)] drop-shadow-[0_30px_50px_rgb(120_50_10/0.25)] md:h-[min(76dvh,56rem)]"
           {...(reduce ? {} : {
             initial: { opacity: 0, y: 120, scale: 0.94 },
             animate: { opacity: 1, y: 0, scale: 1 },
