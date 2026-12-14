@@ -13,7 +13,7 @@ function Viewer({ work }) {
   if (work.type === 'video') {
     return <iframe src={work.embed} title={work.title} loading="lazy" allow={VIDEO_ALLOW} allowFullScreen className={box} />
   }
-  if (work.type === 'file') return <video src={work.src} controls className={box} />
+  if (work.type === 'file') return <video src={work.src} poster={work.poster} controls playsInline preload="metadata" className={box} />
   return <SafeImage src={srcOf(work)} alt={work.title} className={box} imgClassName="object-contain" />
 }
 

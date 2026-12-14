@@ -18,11 +18,13 @@ export const projects = {
     stackGroups: R({
       Frontend: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4'],
       'AI & Backend': ['Google Gemini Live API', 'Firebase Auth & Firestore', 'Edge Neural TTS'],
-      Infrastructure: ['Vercel', 'Git & GitHub'],
+      Infrastructure: ['Home server (systemd)', 'Cloudflare Tunnel', 'Git & GitHub'],
     }),
     links: [{ label: 'Try the web app' }],
     shots: [
-      { title: 'Practice setup, personalities, and voice engines' },
+      { title: 'SpeakPrep trailer (1:23)' },
+      { title: 'Landing page: AI partner, live tips, and report' },
+      { title: 'Level picker from A1 to C2' },
       { title: 'User profile, band stats, and session history' },
     ],
   },

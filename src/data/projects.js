@@ -24,12 +24,14 @@ export const projects = [
     stackGroups: {
       Frontend: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4'],
       'AI & Backend': ['Google Gemini Live API', 'Firebase Auth & Firestore', 'Edge Neural TTS'],
-      Infrastruktur: ['Vercel', 'Git & GitHub'],
+      Infrastruktur: ['Home server (systemd)', 'Cloudflare Tunnel', 'Git & GitHub'],
     },
-    image: 'speakprep-home',
-    links: [{ href: 'https://speakprep-six.vercel.app', label: 'Coba aplikasi' }],
+    image: 'speakprep-landing',
+    links: [{ href: 'https://speakprep.hibareit.my.id', label: 'Coba aplikasi' }],
     shots: [
-      { image: 'speakprep-home', title: 'Setup praktik, kepribadian, & pilihan suara' },
+      { type: 'file', src: 'https://speakprep.hibareit.my.id/trailer/speakprep-trailer.mp4', poster: 'https://speakprep.hibareit.my.id/trailer/speakprep-trailer-poster.jpg', title: 'Trailer SpeakPrep (1:23)' },
+      { image: 'speakprep-landing', title: 'Halaman depan: partner AI, tips langsung, & laporan' },
+      { image: 'speakprep-levels', title: 'Pilihan level A1 sampai C2' },
       { image: 'speakprep-profile', title: 'Profil pengguna, statistik Band, & riwayat sesi' },
     ],
   },
