@@ -7,20 +7,25 @@ import Contact from './sections/Contact'
 import HomePage from './pages/HomePage'
 import WorksPage from './pages/WorksPage'
 import CollegePage from './pages/CollegePage'
-import { routes, scrollToHash, usePath } from './lib/router'
+import BlogPage from './pages/BlogPage'
+import BlogPostPage from './pages/BlogPostPage'
+import IntroVideo from './components/IntroVideo'
+import { postSlug, routes, scrollToHash, usePath } from './lib/router'
 
-const pages = { [routes.home]: HomePage, [routes.works]: WorksPage, [routes.college]: CollegePage }
-const titles = { [routes.home]: null, [routes.works]: 'nav.works', [routes.college]: 'nav.college' }
+const pages = { [routes.home]: HomePage, [routes.works]: WorksPage, [routes.college]: CollegePage, [routes.blog]: BlogPage }
+const titles = { [routes.home]: null, [routes.works]: 'nav.works', [routes.college]: 'nav.college', [routes.blog]: 'nav.blog' }
 
 export default function App() {
   const { t } = useLang()
   const path = usePath()
+  const slug = postSlug(path)
   const Page = pages[path]
 
   useEffect(() => {
+    if (slug) return // the post page sets its own title
     const key = titles[path]
     document.title = key ? `${t(key)} | Muhamad Akbar Imron` : 'Muhamad Akbar Imron | Portofolio'
-  }, [path, t])
+  }, [path, slug, t])
 
   // a shared link such as /kuliah#honors: scroll once the page has rendered the section
   useEffect(() => {
@@ -35,10 +40,11 @@ export default function App() {
       >
         {t('skip')}
       </a>
+      <IntroVideo />
       <ScrollProgress />
       <Navbar />
       <main id="main" key={path}>
-        <Page />
+        {slug ? <BlogPostPage slug={slug} /> : <Page />}
         <Contact />
       </main>
       <Footer />

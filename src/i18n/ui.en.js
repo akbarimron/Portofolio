@@ -170,4 +170,20 @@ export default {
 
   'footer.built': '© {year}. Built with React, Tailwind, and Three.js.',
   'footer.top': 'Back to top',
+
+  'intro.label': 'Intro video',
+  'intro.skip': 'Skip intro',
+
+  'nav.blog': 'Blog',
+  'agents.title': 'Working with AI agents every day',
+  'agents.intro': 'I write code, notes, and assets together with AI agents every day. Every tool, skill, and workflow is recorded in my Obsidian vault.',
+  'agents.graph': 'The AI Tools folder in my vault and the notes it links to: {notes} notes, {links} links. Drawn from the real [[wikilinks]].',
+  'agents.counted': 'Counted from the vault on 14 December 2026.',
+  'agents.blog': 'Read the notes on the blog',
+  'blog.title': 'Blog',
+  'blog.intro': 'Notes on the tools I use: Obsidian, MCP servers, CLI agents, skills, and Sculta.',
+  'blog.read': 'Read post',
+  'blog.back': 'All posts',
+  'blog.missing': 'This post could not be found.',
+  'blog.more': 'More posts',
 }

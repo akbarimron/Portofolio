@@ -15,7 +15,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const path = usePath()
   const section = useActiveSection(homeSections, path)
-  const isActive = (n) => (n.page ? path === n.page : path === '/' && section === n.section)
+  const isActive = (n) => (n.page ? path === n.page || path.startsWith(`${n.page}/`) : path === '/' && section === n.section)
   const { t } = useLang()
   // over the opening frame the bar is borderless and clear; it becomes glass once scrolled
   const { scrollY } = useScroll()

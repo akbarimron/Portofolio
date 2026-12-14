@@ -9,6 +9,8 @@ import { visibleProjects } from '../data/projects'
 import { creative } from '../data/creative'
 import { stack } from '../data/stack'
 import { documents } from '../data/documents'
+import { posts } from '../data/blog'
+import { vaultStats, agentGroups, agentGraph } from '../data/agents'
 import { experienceDetail, awardDetail } from '../data/details'
 import { merge, mergeById } from './merge'
 import * as enProfile from './en/profile'
@@ -16,10 +18,12 @@ import * as enExperience from './en/experience'
 import * as enProjects from './en/projects'
 import * as enCreative from './en/creative'
 import * as enDetails from './en/details'
+import * as enBlog from './en/blog'
 
 const indonesian = {
   profile, philosophy, academic, experience, filters, featuredAward, awards, research,
   projects: visibleProjects, creative, stack, documents, experienceDetail, awardDetail,
+  posts, vaultStats, agentGroups, agentGraph,
 }
 
 // gambar bukti sementara punya versi berlabel Inggris (ph-x -> ph-x-en)
@@ -49,6 +53,9 @@ const english = {
   creative: mergeById(creative, enCreative.creative),
   experienceDetail: localizeProofs(mergeMap(experienceDetail, enDetails.experienceDetail)),
   awardDetail: localizeProofs(mergeMap(awardDetail, enDetails.awardDetail)),
+  posts: mergeById(posts, enBlog.posts),
+  vaultStats: merge(vaultStats, enBlog.vaultStats),
+  agentGroups: merge(agentGroups, enBlog.agentGroups),
 }
 
 export const content = { id: indonesian, en: english }

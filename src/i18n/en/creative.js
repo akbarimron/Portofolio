@@ -35,6 +35,7 @@ export const creative = {
     text: 'Motion graphics and narrative animation: animated twibbons, logo entrances, mograph, and STEM-based storytelling video.',
     tools: 'Motion graphics and animation',
     items: [
+      { title: 'Portfolio Intro Motion Graphic (30 seconds)' },
       { title: 'Dormitory Orientation 2025 Twibbon' },
       { title: 'DPM KEMAKOM UPI 2025 Logo Entrance' },
       { title: 'Aspiration Outreach Animated Mograph' },

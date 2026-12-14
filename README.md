@@ -6,9 +6,10 @@ React 19 + Vite + Tailwind v4. Animasi dengan `motion`, scene dan karakter 3D de
 
 | Alamat | Isi |
 | --- | --- |
-| `/` | Hero 3D, Tentang, **Aplikasi & Web**, **Game**, Teknologi, pintu ke halaman lain, CV, Kontak |
+| `/` | Hero 3D, Tentang, **Aplikasi & Web**, **Game**, Teknologi, **Kerja dengan agen AI**, pintu ke halaman lain, CV, Kontak |
 | `/karya` | Karya kreatif per jenis: Video Sinematik, 3D, Motion Graphic, Desain Grafis |
 | `/kuliah` | Akademik, Organisasi & Asistensi, Prestasi, Penelitian Dosen |
+| `/blog`, `/blog/<id>` | Tulisan tentang alat yang dipakai (Obsidian, MCP, agen CLI, skill, Sculta). Isi di `src/data/blog.js`, Inggris di `src/i18n/en/blog.js` |
 
 Router-nya kecil dan tanpa library (`src/lib/router.js`); Caddy sudah menjawab alamat apa pun dengan `index.html`, jadi `/karya` bisa dibuka langsung atau dibagikan. Proyek dengan `kind: 'game'` di `src/data/projects.js` masuk ke section Game, sisanya ke Aplikasi & Web. Menu ada di `src/data/nav.js`.
 
@@ -17,6 +18,22 @@ Router-nya kecil dan tanpa library (`src/lib/router.js`); Caddy sudah menjawab a
 - Tema gelap sinematik: token warna di `src/index.css` (`canvas` latar, `ink` teks, `royal` aksen ember, `sky` periwinkle).
 - Hero empat lapis: scene three.js real-time (`src/components/three/HeroScene.jsx`), nama raksasa, karakter 3D (`public/hero/akbar-3d.webp`, dibuat dengan Nano Banana 3 dari foto Anda), lalu objek dekat lensa. Semua bergerak mengikuti kursor dan scroll.
 - Scene yang sama dipakai di judul halaman `/karya` dan `/kuliah` serta di Kontak. Kanvas baru dimuat saat terlihat dan berhenti saat keluar layar.
+
+## Intro motion graphic
+
+Saat pengunjung pertama kali masuk, video 30 detik (`public/intro/`) diputar layar penuh (`src/components/IntroVideo.jsx`): muted, autoplay, playsinline, dengan tombol **Lewati intro** dan tombol Escape. Hanya sekali per sesi browser (`sessionStorage` kunci `intro-seen`). Pengunjung dengan `prefers-reduced-motion`, atau browser yang menolak autoplay, langsung masuk ke situs. Video yang sama ada di `/karya` bagian Motion Graphic (file lokal diputar dengan `<video>`, posternya `<nama>-poster.webp`).
+
+File dibuat dari master 1080p (12 MB) dengan ffmpeg:
+
+```bash
+ffmpeg -i master.mp4 -vf scale=1280:-2 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart -an public/intro/intro.mp4
+ffmpeg -i master.mp4 -vf scale=1280:-2 -c:v libvpx-vp9 -b:v 0 -crf 42 -row-mt 1 -an public/intro/intro.webm
+ffmpeg -ss 2.6 -i master.mp4 -frames:v 1 -vf scale=1280:-2 -c:v libwebp -quality 78 public/intro/intro-poster.webp
+```
+
+## Section agen AI dan graf vault
+
+Angka di section "Kerja harian dengan agen AI" (`src/data/agents.js`) dan di blog dihitung dari vault Obsidian oleh `tools/vault-graph.mjs`, yang juga menggambar graf di `public/images/blog/`. Jalankan ulang lalu perbarui angkanya bila vault berubah; jangan menulis angka kira-kira.
 
 ## Menjalankan
 

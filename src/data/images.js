@@ -49,6 +49,18 @@ export const images = {
   'grimoire-toko': '/images/porto/grimoire-toko.webp',
   'grimoire-bestiari': '/images/porto/grimoire-bestiari.webp',
   'aragonica-intro': '/images/porto/aragonica-intro.webp',
+  // situs Aragonica (aragonica.hibareit.my.id) dan model kapal Sculta
+  'aragonica-web-hero': '/images/porto/aragonica-web-hero.webp',
+  'aragonica-web-anatomy': '/images/porto/aragonica-web-anatomy.webp',
+  'aragonica-web-gallery': '/images/porto/aragonica-web-gallery.webp',
+  'aragonica-ship-model': '/images/porto/aragonica-ship-model.webp',
+  'homeserver-diagram': '/images/porto/homeserver-diagram.webp',
+  'homeserver-cover': '/images/porto/homeserver-cover.webp',
+  // graf vault Obsidian (tools/vault-graph.mjs) dan poster intro motion graphic
+  'graph-vault': '/images/blog/vault-graph.webp',
+  'graph-ai-tools': '/images/blog/ai-tools-graph.webp',
+  'graph-projects': '/images/blog/projects-graph.webp',
+  'motion-intro': '/intro/intro-poster.webp',
   'aragonica-kapal': '/images/porto/aragonica-kapal.webp',
   'aragonica-kemudi': '/images/porto/aragonica-kemudi.webp',
   'award-pkm-juara2': '/images/porto/award-pkm-juara2.webp',

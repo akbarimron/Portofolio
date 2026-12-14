@@ -26,6 +26,51 @@ export const projects = {
       { title: 'User profile, band stats, and session history' },
     ],
   },
+  'aragonica-web': {
+    title: 'Aragonica Expedition (web)',
+    period: 'Dec 2026',
+    text: 'Promo site for the Aragonica game: a 3D research ship that comes apart into its parts as you scroll, then a gallery of competition photos in frames floating in 3D space.',
+    highlights: [
+      'The ship model is written as code with the Sculta CLI (Sculta-Pipe language) and exported to GLB plus a preview render from one npm script.',
+      'GSAP ScrollTrigger moves the camera and separates each part of the ship (bridge, molecular lab, ROV, pH sensor, hull), each with a label.',
+      'The photo gallery is a set of floating Three.js frames that advance one by one with scroll smoothed by Lenis.',
+      'Bilingual (Indonesian and English), built with Vite and released to the static hosting on my own home server.',
+    ],
+    stackGroups: R({
+      Web: ['Three.js', 'GSAP ScrollTrigger', 'Lenis', 'Vite'],
+      '3D': ['Sculta CLI', 'GLB'],
+      Infrastructure: ['Caddy', 'Cloudflare Tunnel'],
+    }),
+    links: [{ label: 'Open the site' }],
+    shots: [
+      { title: 'Opening: the research ship at sea' },
+      { title: 'The ship comes apart on scroll, every part labelled' },
+      { title: 'Photo gallery in 3D frames' },
+      { title: 'Ship model rendered by the Sculta CLI' },
+    ],
+  },
+  homeserver: {
+    title: 'Personal Home Server',
+    period: 'Nov 2026 - present',
+    text: 'An old laptop turned into a 24/7 server. It runs this portfolio, per-subdomain static hosting, SpeakPrep, and the brain panel for my Obsidian vault and AI tools.',
+    highlights: [
+      'Proxmox VE on a used laptop with Wi-Fi + NAT, one Ubuntu Server VM for every Docker container, managed with Dockge.',
+      'Static hosting: one Caddy serves <name>.hibareit.my.id from the site folder. Every upload becomes a new release (three kept, with rollback), and the Cloudflare Tunnel route and DNS record are created through the API.',
+      'brain panel (Node + React): CPU, RAM and disk overview, Docker stack control through a narrow sudo helper, a hosting file manager, and password + 2FA login.',
+      'Obsidian Web: read and edit the vault in the browser, synced to my PC and phone with Syncthing, plus WebDAV for the Obsidian app.',
+      'Public services go through Cloudflare Tunnel; private ones (Obsidian Web, Dockge, Syncthing, n8n, 9Router) are reachable only over Tailscale.',
+    ],
+    stackGroups: R({
+      Server: ['Proxmox VE', 'Ubuntu Server', 'Docker Compose', 'Dockge', 'systemd'],
+      Network: ['Caddy', 'Cloudflare Tunnel', 'Tailscale'],
+      Apps: ['Node.js', 'React', 'TypeScript', 'Syncthing', 'n8n'],
+    }),
+    links: [{ label: 'A site hosted on it' }],
+    shots: [
+      { title: 'Service map: public through Cloudflare Tunnel, private through Tailscale' },
+      { title: 'Project notes in the vault, including the home server work log' },
+    ],
+  },
   dppm: {
     text: 'Official website of UPI’s Directorate of Research and Community Service (DPPM): an information hub for research programs, a research group directory, announcements, and official documents for the academic community.',
     highlights: [

@@ -5,6 +5,7 @@ export const nav = [
   { key: 'games', to: '/#games', section: 'games' },
   { key: 'works', to: '/karya', page: '/karya' },
   { key: 'college', to: '/kuliah', page: '/kuliah' },
+  { key: 'blog', to: '/blog', page: '/blog' },
   { key: 'documents', to: '/#documents', section: 'documents' },
 ]
 

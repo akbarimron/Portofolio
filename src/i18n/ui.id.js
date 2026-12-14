@@ -171,4 +171,20 @@ export default {
 
   'footer.built': '© {year}. Dibuat dengan React, Tailwind, dan Three.js.',
   'footer.top': 'Kembali ke atas',
+
+  'intro.label': 'Video pembuka',
+  'intro.skip': 'Lewati intro',
+
+  'nav.blog': 'Blog',
+  'agents.title': 'Kerja harian dengan agen AI',
+  'agents.intro': 'Saya menulis kode, catatan, dan aset bersama agen AI setiap hari. Semua alat, skill, dan alur kerjanya tercatat di vault Obsidian saya.',
+  'agents.graph': 'Folder AI Tools di vault dan catatan yang ditautnya: {notes} catatan, {links} tautan. Digambar dari [[wikilink]] asli.',
+  'agents.counted': 'Dihitung dari vault pada 14 Desember 2026.',
+  'agents.blog': 'Baca catatannya di blog',
+  'blog.title': 'Blog',
+  'blog.intro': 'Catatan tentang alat yang saya pakai: Obsidian, server MCP, agen CLI, skill, dan Sculta.',
+  'blog.read': 'Baca tulisan',
+  'blog.back': 'Semua tulisan',
+  'blog.missing': 'Tulisan ini tidak ditemukan.',
+  'blog.more': 'Tulisan lain',
 }

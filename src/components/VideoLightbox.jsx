@@ -54,14 +54,18 @@ export default function VideoLightbox({ items, start = 0, onClose }) {
           transition={{ duration: dur.base, ease }}
           className="overflow-hidden rounded-2xl bg-black shadow-[0_40px_120px_-30px_rgb(255_90_31/0.45)]"
         >
-          <iframe
-            src={autoplay(embed.src)}
-            title={item.title}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-            className={`w-full border-0 ${embed.kind === 'tall' ? 'mx-auto block h-[75dvh] max-w-[420px]' : 'aspect-video'}`}
-          />
+          {embed.kind === 'file' ? (
+            <video src={embed.src} poster={embed.poster} controls autoPlay playsInline className="aspect-video w-full" />
+          ) : (
+            <iframe
+              src={autoplay(embed.src)}
+              title={item.title}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              className={`w-full border-0 ${embed.kind === 'tall' ? 'mx-auto block h-[75dvh] max-w-[420px]' : 'aspect-video'}`}
+            />
+          )}
         </motion.div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 text-paper">

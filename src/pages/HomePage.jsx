@@ -1,6 +1,7 @@
 import Landing from '../sections/Landing'
 import Projects from '../sections/Projects'
 import Stack from '../sections/Stack'
+import AgentWork from '../sections/AgentWork'
 import Explore from '../sections/Explore'
 import Documents from '../sections/Documents'
 
@@ -13,6 +14,7 @@ export default function HomePage() {
       <Projects kind="apps" />
       <Projects kind="games" />
       <Stack />
+      <AgentWork />
       <Explore />
       <Documents />
     </>

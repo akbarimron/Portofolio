@@ -1,9 +1,13 @@
 import { useSyncExternalStore } from 'react'
 
-// A tiny path router: three pages do not need a library. Caddy already answers every
-// unknown path with index.html, so /karya and /kuliah work on reload and when shared.
-export const routes = { home: '/', works: '/karya', college: '/kuliah' }
+// A tiny path router: a handful of pages do not need a library. Caddy already answers every
+// unknown path with index.html, so /karya, /kuliah and /blog/<slug> work on reload and when shared.
+export const routes = { home: '/', works: '/karya', college: '/kuliah', blog: '/blog' }
 const known = new Set(Object.values(routes))
+const postPath = /^\/blog\/[a-z0-9-]+$/
+
+// the slug of a blog post path (/blog/sculta-3d-cli -> 'sculta-3d-cli'), else null
+export const postSlug = (path) => (postPath.test(path) ? path.slice('/blog/'.length) : null)
 
 const listeners = new Set()
 const emit = () => listeners.forEach((f) => f())
@@ -18,7 +22,7 @@ function subscribe(f) {
 
 const current = () => {
   const p = window.location.pathname.replace(/\/+$/, '') || '/'
-  return known.has(p) ? p : '/'
+  return known.has(p) || postPath.test(p) ? p : '/'
 }
 
 export const usePath = () => useSyncExternalStore(subscribe, current)

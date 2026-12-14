@@ -37,6 +37,9 @@ function Stage({ item, thumb }) {
       </div>
     )
   }
+  if (embed?.kind === 'file') {
+    return <video src={embed.src} poster={embed.poster} controls autoPlay playsInline className="aspect-video w-full rounded-xl bg-ink-deep" />
+  }
   if (embed) {
     return (
       <iframe

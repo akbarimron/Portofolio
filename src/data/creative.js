@@ -63,6 +63,7 @@ export const creative = [
     more: true,
     covers: ['vfx', 'cin-olka', 'story-asti'],
     items: [
+      { title: 'Motion Graphic Intro Portofolio (30 detik)', url: '/intro/intro.mp4', thumb: 'motion-intro', highlight: true },
       { title: 'Twibbon Orientasi Asrama 2025', url: 'https://youtube.com/shorts/vW4hjjaTk3w' },
       { title: 'Logo Entrance DPM KEMAKOM UPI 2025', url: 'https://youtu.be/S2QkIUqsNEk' },
       { title: 'Animated Mograph Sosialisasi Aspirasi', url: 'https://youtu.be/ojDl7Xh4zVA' },

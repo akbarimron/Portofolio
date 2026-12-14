@@ -14,6 +14,8 @@ export const autoplay = (src) => src + (src.includes('?') ? '&' : '?') + 'autopl
 
 export function toEmbed(raw) {
   if (!raw) return null
+  // a video file served by this site (public/): played with <video>; poster = <name>-poster.webp
+  if (/^\/[\w\-/.]+\.(mp4|webm)$/i.test(raw)) return { kind: 'file', src: raw, poster: raw.replace(/\.\w+$/, '-poster.webp') }
   let u
   try { u = new URL(raw) } catch { return null }
   const host = u.hostname.replace(/^(www|m)\./, '')
