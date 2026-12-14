@@ -51,13 +51,13 @@ export const images = {
   'grimoire-toko': '/images/porto/grimoire-toko.webp',
   'grimoire-bestiari': '/images/porto/grimoire-bestiari.webp',
   'aragonica-intro': '/images/porto/aragonica-intro.webp',
-  // situs Aragonica (aragonica.hibareit.my.id) dan model kapal Sculta
-  'aragonica-web-hero': '/images/porto/aragonica-web-hero.webp',
-  'aragonica-web-anatomy': '/images/porto/aragonica-web-anatomy.webp',
+  // situs Aragonica (aragonica.hibareit.my.id) dan home server
+  'aragonica-web-hero': '/images/porto/aragonica-web-hero.webp?v=20261214b',
+  'aragonica-web-anatomy': '/images/porto/aragonica-web-anatomy.webp?v=20261214b',
   'aragonica-web-gallery': '/images/porto/aragonica-web-gallery.webp',
   'aragonica-ship-model': '/images/porto/aragonica-ship-model.webp',
-  'homeserver-diagram': '/images/porto/homeserver-diagram.webp',
-  'homeserver-cover': '/images/porto/homeserver-cover.webp',
+  'homeserver-diagram': '/images/porto/homeserver-diagram.webp?v=20261214b',
+  'homeserver-cover': '/images/porto/homeserver-cover.webp?v=20261214b',
   // graf vault Obsidian (tools/vault-graph.mjs) dan poster intro motion graphic
   'graph-vault': '/images/blog/vault-graph.webp',
   'graph-ai-tools': '/images/blog/ai-tools-graph.webp',

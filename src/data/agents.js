@@ -18,20 +18,20 @@ export const agentGroups = [
   {
     id: 'mcp',
     label: 'Server MCP',
-    items: ['Figma', 'Canva', 'Sculta', 'Blender MCP', 'Unity MCP', 'Godot-AI MCP'],
+    items: ['Figma', 'Canva', 'Blender MCP', 'Unity MCP', 'Godot-AI MCP'],
     note: 'Memberi agen akses ke aplikasi desain, 3D, dan game engine.',
   },
   {
     id: 'cli',
     label: 'CLI',
-    items: ['sculta', 'gh', 'ffmpeg', 'npx skills', 'Docker Compose', 'tailscale'],
+    items: ['gh', 'ffmpeg', 'npx skills', 'Docker Compose', 'tailscale'],
     note: 'Alat baris perintah yang dipanggil agen, dan yang saya pakai sendiri di server.',
   },
   {
     id: 'skills',
     label: 'Skill',
-    items: ['antislop', 'ui-ux-pro-max', 'Superpowers', 'HyperFrames', 'Three.js suite', 'sculta'],
-    note: 'Paket instruksi yang bisa dipakai ulang. Bagian ini ditulis dengan aturan antislop.',
+    items: ['antislop', 'ui-ux-pro-max', 'Superpowers', 'HyperFrames', 'Three.js suite'],
+    note: 'Paket instruksi yang bisa dipakai ulang untuk menjaga kualitas desain, kode, dan otomasi.',
   },
 ]
 

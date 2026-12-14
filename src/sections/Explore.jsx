@@ -38,13 +38,13 @@ export default function Explore() {
             <Reveal key={d.to} delay={i * 0.08}>
               <Tilt max={6} className="group h-full rounded-3xl">
                 <div className="relative flex h-full min-h-[30rem] flex-col justify-end overflow-hidden rounded-3xl border border-mist bg-ink-deep p-8 md:p-10">
-                  <div aria-hidden="true" className="absolute inset-0 grid grid-cols-3 gap-1 opacity-70 transition-opacity duration-500 group-hover:opacity-90">
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid grid-cols-3 gap-1 opacity-70 transition-opacity duration-500 group-hover:opacity-90">
                     {d.pics.map((src) => (
                       <SafeImage key={src} src={src} alt="" className="h-full" imgClassName="transition-transform duration-700 ease-emph group-hover:scale-110" />
                     ))}
                   </div>
-                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-deep via-ink-deep/75 to-ink-deep/20" />
-                  <div className="relative [transform:translateZ(40px)]">
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-deep via-ink-deep/75 to-ink-deep/20" />
+                  <div className="pointer-events-none relative">
                     <p className="text-sm font-medium text-paper/80">{d.meta}</p>
                     <h3 className="mt-2 text-4xl font-bold tracking-tight text-paper md:text-5xl">{d.title}</h3>
                     <p className="mt-4 max-w-md leading-relaxed text-paper/80">{d.text}</p>

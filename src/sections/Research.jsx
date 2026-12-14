@@ -21,7 +21,7 @@ export default function Research() {
           <SafeImage
             src={images[m.image]}
             alt={t('research.photo', { title: m.title })}
-            className="absolute inset-0"
+            className="pointer-events-none absolute inset-0"
             imgClassName="transition-transform duration-700 ease-emph group-hover:scale-[1.03]"
           />
           <button

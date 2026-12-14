@@ -7,7 +7,7 @@ import { useLang } from '../i18n/context'
 import { thumbOf } from '../data/covers'
 import { autoplay, toEmbed } from '../lib/embed'
 
-const PORTFOLIO_PDF = '/docs/Portfolio-Muhamad-Akbar-Imron.pdf'
+const PORTFOLIO_PDF = '/docs/Portfolio-Muhamad-Akbar-Imron.pdf?v=20261214b'
 // portrait pictures (posters, character sheets) get a tall frame instead of 16:9
 const TALL = 'h-[70vh] max-h-[720px] min-h-[420px]'
 const frameOf = (item, tb) => {

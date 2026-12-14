@@ -9,7 +9,7 @@ React 19 + Vite + Tailwind v4. Animasi dengan `motion`, scene dan karakter 3D de
 | `/` | Hero 3D, Tentang, **Aplikasi & Web**, **Game**, Teknologi, **Kerja dengan agen AI**, pintu ke halaman lain, CV, Kontak |
 | `/karya` | Karya kreatif per jenis: Video Sinematik, 3D, Motion Graphic, Desain Grafis |
 | `/kuliah` | Akademik, Organisasi & Asistensi, Prestasi, Penelitian Dosen |
-| `/blog`, `/blog/<id>` | Tulisan tentang alat yang dipakai (Obsidian, MCP, agen CLI, skill, Sculta). Isi di `src/data/blog.js`, Inggris di `src/i18n/en/blog.js` |
+| `/blog`, `/blog/<id>` | Tulisan singkat tentang alat yang dipakai (Obsidian, MCP, agen AI, skill). Isi di `src/data/blog.js`, Inggris di `src/i18n/en/blog.js` |
 
 Router-nya kecil dan tanpa library (`src/lib/router.js`); Caddy sudah menjawab alamat apa pun dengan `index.html`, jadi `/karya` bisa dibuka langsung atau dibagikan. Proyek dengan `kind: 'game'` di `src/data/projects.js` masuk ke section Game, sisanya ke Aplikasi & Web. Menu ada di `src/data/nav.js`.
 

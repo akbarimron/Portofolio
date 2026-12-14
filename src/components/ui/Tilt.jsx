@@ -20,7 +20,7 @@ export default function Tilt({ className = '', max = 8, children, as = 'div', ..
 
   return (
     <Tag
-      className={`relative [transform-style:preserve-3d] ${className}`}
+      className={`relative ${className}`}
       style={{ rotateX, rotateY, transformPerspective: 1000 }}
       onPointerMove={(e) => {
         if (e.pointerType !== 'mouse') return

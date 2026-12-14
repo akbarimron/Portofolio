@@ -182,7 +182,7 @@ export default {
   'agents.counted': 'Dihitung dari vault pada 14 Desember 2026.',
   'agents.blog': 'Baca catatannya di blog',
   'blog.title': 'Blog',
-  'blog.intro': 'Catatan tentang alat yang saya pakai: Obsidian, server MCP, agen CLI, skill, dan Sculta.',
+  'blog.intro': 'Catatan singkat tentang alat yang saya pakai: Obsidian, server MCP, agen AI, dan skill.',
   'blog.read': 'Baca tulisan',
   'blog.back': 'Semua tulisan',
   'blog.missing': 'Tulisan ini tidak ditemukan.',

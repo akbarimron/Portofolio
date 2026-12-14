@@ -181,7 +181,7 @@ export default {
   'agents.counted': 'Counted from the vault on 14 December 2026.',
   'agents.blog': 'Read the notes on the blog',
   'blog.title': 'Blog',
-  'blog.intro': 'Notes on the tools I use: Obsidian, MCP servers, CLI agents, skills, and Sculta.',
+  'blog.intro': 'Short notes on the tools I use: Obsidian, MCP servers, AI agents, and skills.',
   'blog.read': 'Read post',
   'blog.back': 'All posts',
   'blog.missing': 'This post could not be found.',

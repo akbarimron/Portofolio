@@ -19,12 +19,12 @@ export default function ProjectTile({ project: p, big = false, onOpen, className
         <SafeImage
           src={images[p.image]}
           alt={t('project.alt', { title: p.title })}
-          className="absolute inset-0"
+          className="pointer-events-none absolute inset-0"
           imgClassName={`transition-transform duration-700 ease-emph group-hover:scale-[1.05] ${p.fit === 'contain' ? 'object-contain' : ''}`}
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-deep via-ink-deep/55 to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-deep via-ink-deep/55 to-transparent" />
 
-        <div className={`absolute inset-x-0 bottom-0 ${big ? 'p-7 md:p-9' : 'p-5'}`}>
+        <div className={`pointer-events-none absolute inset-x-0 bottom-0 ${big ? 'p-7 md:p-9' : 'p-5'}`}>
           {p.role && <p className="text-sm font-medium text-[#ffb08a]">{p.role}</p>}
           <h3 className={`mt-1 font-bold leading-tight tracking-tight text-paper ${big ? 'text-3xl md:text-4xl' : 'text-xl'}`}>{p.title}</h3>
           {big && <p className="mt-3 line-clamp-2 max-w-xl leading-relaxed text-paper/80 md:line-clamp-3">{p.text}</p>}
