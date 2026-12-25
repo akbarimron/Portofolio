@@ -1,5 +1,7 @@
 // Kolom:
-//   text        ringkasan singkat (tampil di kartu)
+//   short       satu kalimat untuk deck proyek di beranda
+//   clip        cuplikan video tanpa suara yang diputar saat proyeknya aktif di deck
+//   text        ringkasan (tampil di pop-up)
 //   role,period peran dan waktu, tampil di pop-up
 //   highlights  butir-butir pekerjaan/fitur, tampil di pop-up
 //   stackGroups teknologi per kelompok (kartu memakai gabungannya). Boleh diganti `stack` (daftar datar)
@@ -11,11 +13,12 @@ export const projects = [
   {
     id: 'speakprep',
     title: 'SpeakPrep',
-    role: 'Fullstack & AI Engineer',
+    short: 'Latihan bicara bahasa Inggris dengan partner AI yang langsung menjawab pakai suara.',
+    role: 'Fullstack dan AI Engineer',
     period: 'Nov 2026',
     text: 'Studio latihan bicara bahasa Inggris real-time berbasis Gemini Live API: percakapan suara dua arah dengan latensi rendah, 30 suara live dan 18 suara neural, 13 kepribadian ekspresif, aksen daerah, serta evaluasi IELTS Band 1.0-9.0 multimodal.',
     highlights: [
-      'Streaming audio dua arah langsung di browser lewat Gemini Live API (PCM 16 kHz / 24 kHz) dengan auto-reconnect mulus.',
+      'Streaming audio dua arah langsung di browser lewat Gemini Live API (PCM 16 kHz / 24 kHz) yang menyambung ulang sendiri kalau putus.',
       'Tiga mesin suara: 30 suara Gemini Live, 18 suara Edge Neural, serta bridge ke VoiceStudio lokal atau tunnel.',
       '13 kepribadian ekspresif, pilihan aksen (American, Brooklyn NYC, British, Australian, Irish, Indian), plus mode uncensored dan debat tanpa mengalah.',
       'Evaluasi audio + transkrip untuk skor IELTS Band 1.0-9.0 lengkap dengan perbaikan kalimat dan peningkatan kosakata.',
@@ -23,23 +26,25 @@ export const projects = [
     ],
     stackGroups: {
       Frontend: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4'],
-      'AI & Backend': ['Google Gemini Live API', 'Firebase Auth & Firestore', 'Edge Neural TTS'],
-      Infrastruktur: ['Home server (systemd)', 'Cloudflare Tunnel', 'Git & GitHub'],
+      'AI dan backend': ['Google Gemini Live API', 'Firebase Auth dan Firestore', 'Edge Neural TTS'],
+      Infrastruktur: ['Home server (systemd)', 'Cloudflare Tunnel', 'Git dan GitHub'],
     },
     image: 'speakprep-landing',
+    clip: '/images/clips/speakprep.mp4',
     links: [{ href: 'https://speakprep.hibareit.my.id', label: 'Coba aplikasi' }],
     shots: [
       { type: 'file', src: 'https://speakprep.hibareit.my.id/trailer/speakprep-trailer.mp4', poster: 'https://speakprep.hibareit.my.id/trailer/speakprep-trailer-poster.jpg', title: 'Trailer SpeakPrep (1:23)' },
-      { image: 'speakprep-landing', title: 'Halaman depan: partner AI, tips langsung, & laporan' },
+      { image: 'speakprep-landing', title: 'Halaman depan: partner AI, tips langsung, dan laporan' },
       { image: 'speakprep-levels', title: 'Pilihan level A1 sampai C2' },
-      { image: 'speakprep-profile', title: 'Profil pengguna, statistik Band, & riwayat sesi' },
+      { image: 'speakprep-profile', title: 'Profil pengguna, statistik Band, dan riwayat sesi' },
     ],
   },
   {
     id: 'palta67',
     kind: 'game',
-    title: 'PALTA67 — Anti-Gambling EduSim',
-    role: 'Game Programmer & Systems Designer',
+    title: 'PALTA67: Anti-Gambling EduSim',
+    short: 'Simulasi mesin slot yang memperlihatkan cara judi online menahan uang pemainnya.',
+    role: 'Game Programmer dan Systems Designer',
     period: 'Nov 2026',
     text: 'Game simulasi edukasi 2D berbasis Unity 6 untuk DKV UPI yang membongkar psikologi manipulatif judi slot online (judol) dan jerat pinjol: dari free spin dan bait MAXWIN hingga batas tarik dana yang diam-diam terus bergeser di atas saldo.',
     highlights: [
@@ -55,7 +60,7 @@ export const projects = [
     image: 'palta67-gameplay',
     links: [{ href: 'https://github.com/akbarimron/PALTA67-AntiGambling-EduSim', label: 'GitHub' }],
     shots: [
-      { image: 'palta67-gameplay', title: 'Mesin slot PALTA67 & fase free spin awal' },
+      { image: 'palta67-gameplay', title: 'Mesin slot PALTA67 dan fase free spin awal' },
       { image: 'palta67-topup', title: 'Modal Top-Up E-Wallet (Rp10.000 - Rp50.000)' },
       { image: 'palta67-maxwin', title: 'Kemenangan pancingan MAXWIN! di ronde awal' },
       { image: 'palta67-loss', title: 'Fase jebakan LOSS! dengan minimum tarik dana Rp50.000' },
@@ -64,7 +69,8 @@ export const projects = [
   {
     id: 'aragonica-web',
     title: 'Aragonica Expedition (web)',
-    role: 'Web developer & 3D',
+    short: 'Situs promosi Aragonica: kapal 3D yang terurai jadi bagian-bagiannya saat halaman digulir.',
+    role: 'Web developer dan 3D',
     period: 'Des 2026',
     text: 'Situs promosi game Aragonica: kapal riset 3D yang terurai menjadi bagian-bagiannya saat halaman digulir, lalu galeri foto lomba dalam bingkai yang melayang di ruang 3D.',
     highlights: [
@@ -89,7 +95,8 @@ export const projects = [
   {
     id: 'homeserver',
     title: 'Home Server Pribadi',
-    role: 'Self-hosting & DevOps',
+    short: 'Laptop yang saya jadikan server 24 jam. Situs yang Anda buka ini berjalan di atasnya.',
+    role: 'Self-hosting dan DevOps',
     period: 'Nov 2026 - sekarang',
     text: 'Laptop yang saya ubah menjadi server 24/7. Di atasnya berjalan portofolio ini, hosting situs statis per subdomain, SpeakPrep, dan layanan sinkronisasi catatan.',
     highlights: [
@@ -106,12 +113,13 @@ export const projects = [
     image: 'homeserver-cover',
     links: [{ href: 'https://aragonica.hibareit.my.id', label: 'Contoh situs yang dihosting' }],
     shots: [
-      { image: 'homeserver-diagram', title: 'Peta layanan: publik lewat Cloudflare Tunnel, pribadi lewat Tailscale' },
+      { image: 'homeserver-cover', title: 'Peta layanan: publik lewat Cloudflare Tunnel, pribadi lewat Tailscale' },
     ],
   },
   {
     id: 'dppm',
     title: 'Website DPPM UPI',
+    short: 'Situs resmi DPPM UPI: grup riset, pengumuman, dan pusat unduhan dokumen.',
     role: 'Backend Programmer',
     text: 'Website resmi Direktorat Penelitian dan Pengabdian kepada Masyarakat UPI: pusat informasi program penelitian, direktori grup riset, pengumuman, dan dokumen resmi untuk sivitas akademika.',
     highlights: [
@@ -123,7 +131,7 @@ export const projects = [
     stackGroups: {
       Frontend: ['React.js', 'HTML', 'CSS', 'JavaScript'],
       'Backend dan data': ['REST API', 'PostgreSQL'],
-      Infrastruktur: ['Docker', 'Git & GitHub'],
+      Infrastruktur: ['Docker', 'Git dan GitHub'],
     },
     image: 'dppm-penelitian', links: [{ href: 'https://dppm.upi.edu', label: 'dppm.upi.edu' }],
     shots: [
@@ -136,6 +144,7 @@ export const projects = [
   {
     id: 'litabmas',
     title: 'Sistem Informasi Litabmas UPI',
+    short: 'Tempat dosen se-UPI mengajukan proposal dan melaporkan penelitiannya.',
     role: 'Backend Programmer',
     period: 'Mei 2026 - sekarang (magang)',
     text: 'Platform resmi DPPM UPI untuk pengajuan proposal dan pelaporan penelitian serta pengabdian kepada masyarakat, dipakai aktif oleh dosen se-UPI dan dikelola lewat panel admin.',
@@ -149,7 +158,7 @@ export const projects = [
     stackGroups: {
       Frontend: ['React.js', 'HTML', 'CSS', 'JavaScript'],
       'Backend dan data': ['REST API', 'PostgreSQL'],
-      Infrastruktur: ['Docker', 'Git & GitHub'],
+      Infrastruktur: ['Docker', 'Git dan GitHub'],
     },
     image: 'litabmas-dashboard', links: [{ href: 'https://litabmas.upi.edu', label: 'litabmas.upi.edu' }],
     shots: [
@@ -160,6 +169,7 @@ export const projects = [
   {
     id: 'studyduel',
     title: 'StudyDuel',
+    short: 'Belajar lewat duel soal langsung, 1 lawan 1 atau 2 lawan 2.',
     role: 'Fullstack',
     text: 'Aplikasi belajar mobile berbasis duel: pemain beradu soal secara langsung dalam mode 1 vs 1, 2 vs 2, dan offline. Diikutsertakan di LIDM 2026, kategori Inovasi Teknologi Digital Pendidikan.',
     highlights: [
@@ -187,6 +197,7 @@ export const projects = [
   {
     id: 'penaguru',
     title: 'PenaGuru',
+    short: 'Ruang kerja guru di HP untuk jurnal kelas, rapor, dan tanya jawab dengan asisten AI.',
     role: 'Mobile Developer',
     period: 'Mobile Programming (IK300), 2026',
     text: 'Aplikasi ruang kerja guru SMA/SMK untuk mencatat jurnal kelas, menyusun rapor, dan berkonsultasi strategi mengajar dengan asisten AI. Tugas besar pengganti UAS Mobile Programming, Kelompok 3.',
@@ -200,7 +211,7 @@ export const projects = [
     stackGroups: {
       Aplikasi: ['React Native (Expo)', 'TypeScript'],
       'Backend dan data': ['Supabase PostgreSQL', 'Google Gemini AI'],
-      Infrastruktur: ['Vercel', 'Git & GitHub'],
+      Infrastruktur: ['Vercel', 'Git dan GitHub'],
     },
     image: 'penaguru-cover',
     links: [
@@ -210,7 +221,7 @@ export const projects = [
       { href: 'https://github.com/akbarimron/Penaguru-dashboard-app', label: 'GitHub' },
     ],
     shots: [
-      { image: 'penaguru-cover', title: 'PenaGuru: ruang kerja cerdas dan asisten AI guru' },
+      { image: 'penaguru-cover', title: 'PenaGuru: ruang kerja dan asisten AI untuk guru' },
       { image: 'penaguru-beranda', title: 'Beranda: sesi berikutnya, kelas perwalian, dan mapel' },
       { image: 'penaguru-kelas', title: 'Dashboard kelas: materi aktif dan capaian' },
       { image: 'penaguru-catat', title: 'Catat jurnal: mapel, siswa, dan dikte suara' },
@@ -223,6 +234,7 @@ export const projects = [
     id: 'room404',
     kind: 'game',
     title: 'Room404',
+    short: 'Horor di lorong asrama: kumpulkan tiga boneka voodoo, lalu kabur lewat pintu depan.',
     role: 'Game developer',
     text: 'Game horor first-person untuk proyek kuliah OOP. Pemain menyusuri lorong asrama yang gelap untuk mengumpulkan tiga boneka voodoo, lalu kembali ke pintu depan untuk kabur.',
     highlights: [
@@ -248,6 +260,7 @@ export const projects = [
     id: 'multiverse',
     kind: 'game',
     title: 'Lost in MultiverseRPG',
+    short: 'RPG papan bergaya piksel di kota yang dipenuhi zombi sekolah.',
     role: 'Game developer',
     text: 'RPG board-crawler 2D bergaya piksel 16-bit. Pemain terlempar ke multiverse yang memelintir jalanan kota menjadi papan petualangan penuh zombi sekolah, iblis, dan kejadian ganjil, lalu harus bertahan dan mencari jalan pulang.',
     highlights: [
@@ -273,6 +286,7 @@ export const projects = [
     id: 'grimoire',
     kind: 'game',
     title: "Grimoire's Aegis: The Scholar Knight",
+    short: 'RPG bergiliran yang senjatanya adalah jawaban soal Searching dan Sorting.',
     role: 'Lead Programmer',
     period: 'Pengembangan Alat Permainan Edukatif, Kelompok 3',
     text: 'RPG edukasi 2D bergiliran untuk belajar algoritma pencarian dan pengurutan. Pemain menjadi Aegis, ksatria cendekiawan yang memulihkan The Great Index dari Raja Kekacauan lewat soal, teka-teki, dan pertarungan.',
@@ -301,29 +315,149 @@ export const projects = [
   {
     id: 'aragonica',
     kind: 'game',
-    title: 'ARAGONICA EXPEDITION',
+    title: 'Aragonica Expedition',
+    short: 'Satu kelas mengemudikan kapal riset untuk memulihkan terumbu karang, lewat stik ESP32 buatan sendiri.',
     role: 'Game developer, IoT gamepad',
     period: 'Juara 1 Learning Innovation, IMPACT 2026',
-    text: 'Game 3D first-person bertema laut dan terumbu karang. Pemain memimpin ekspedisi sains dengan kapal riset. Bisa dimainkan dengan keyboard dan mouse atau stik nirkabel buatan sendiri.',
+    text: 'Game 3D first-person bertema laut dan terumbu karang. Satu kelas memimpin ekspedisi sains dari satu kapal riset, cukup dengan satu laptop, satu proyektor, dan satu stik nirkabel buatan sendiri. Dibuat berdua dengan Tasya Alya Kamila.',
     highlights: [
-      'Game 3D edukasi yang dimainkan dari sudut pandang orang pertama di atas kapal riset.',
-      'IoT gamepad: stik nirkabel buatan sendiri berbasis ESP32.',
-      'Juara 1 Learning Innovation di IMPACT 2026.',
+      'Lima fase: navigasi dan jangkar, penyelaman dengan pemindai pH, pengamatan emisi karbon, lab molekul, lalu restorasi lamun dan Biorock.',
+      'Materi kimianya ikut main: Hukum Henry, bentuk molekul (VSEPR), dan pembentukan CaCO3.',
+      'Stik nirkabel ESP32 dengan dua joystick dan delapan tombol, tersambung lewat ESP-NOW ke dongle USB tanpa internet.',
+      'Juara 1 Learning Innovation di IMPACT 2026, Universitas Maritim Raja Ali Haji.',
     ],
     stackGroups: {
-      Game: ['Unity', 'C#'],
-      'IoT gamepad': ['ESP32'],
+      Game: ['Unity 6', 'C#'],
+      'IoT gamepad': ['ESP32-WROOM-32D', 'ESP-NOW', 'Baterai 18650', 'TP4056'],
     },
-    image: 'aragonica-kapal',
+    image: 'aragonica-laut',
+    clip: '/images/clips/aragonica.mp4',
+    links: [{ href: 'https://aragonica.hibareit.my.id', label: 'Buka versi web' }],
     shots: [
+      { image: 'aragonica-laut', title: 'KM Maritim I di laut lepas' },
+      { image: 'aragonica-kampung', title: 'Kampung pesisir dan mercusuar' },
+      { image: 'aragonica-ruang-kemudi', title: 'Ruang kemudi' },
+      { image: 'aragonica-terumbu', title: 'Terumbu karang' },
+      { image: 'aragonica-biorock', title: 'Kerangka Biorock di dasar laut' },
+      { image: 'aragonica-molekul', title: 'Lab molekul: CO2, H2O, dan CaCO3' },
+      { image: 'aragonica-anjungan', title: 'Anjungan sumber emisi karbon' },
+      { image: 'aragonica-stik', title: 'Stik ESP32 yang kami rakit' },
       { image: 'aragonica-intro', title: 'Dek kapal riset berbendera UPI' },
-      { image: 'aragonica-kapal', title: 'Mengemudikan kapal riset' },
-      { image: 'aragonica-kemudi', title: 'Ruang kemudi' },
     ],
+  },
+  {
+    id: 'codegarage',
+    kind: 'game',
+    title: 'CodeGarage',
+    short: 'Siswa memperbaiki taksi yang rusak dengan mengetik kode Java-nya sendiri.',
+    role: 'Game developer',
+    period: 'Media pembelajaran PBO, kelas X',
+    text: 'Game Unity 2D untuk belajar pemrograman berorientasi objek lewat Problem Based Learning. Setiap pertemuan membuka satu bengkel dengan satu laporan kerusakan, dan siswa mengetik kode Java sungguhan untuk memperbaikinya.',
+    highlights: [
+      'Interpreter Java kecil yang ditulis dalam C# (lexer, parser, runtime), jadi kode siswa benar-benar dijalankan di dalam game.',
+      'Siklus kerja di bengkel: duga, tulis, jalankan, lalu jelaskan buktinya.',
+      'Empat kasus: kelas dan objek, enkapsulasi, pewarisan, dan polimorfisme, ditambah sepuluh jalan uji untuk latihan bebas.',
+      'Dasbor guru di server lokal untuk membuka pertemuan dan membaca jejak kerja tiap kelompok.',
+    ],
+    stackGroups: {
+      Game: ['Unity 6', 'C#', 'Interpreter Java buatan sendiri'],
+      'Dasbor guru': ['Node.js', 'Express', 'SQLite'],
+    },
+    image: 'codegarage-kota',
+    shots: [
+      { image: 'codegarage-kota', title: 'Kota bengkel: satu bengkel untuk satu pertemuan' },
+      { image: 'codegarage-kasus', title: 'Papan kasus: laporan kerusakan dari pemilik taksi' },
+      { image: 'codegarage-mesin', title: 'Bengkel mesin: kode diperbaiki lalu diuji' },
+      { image: 'codegarage-uji', title: 'Jalan uji: taksi digerakkan lewat kode' },
+      { image: 'codegarage-pintu', title: 'Empat pintu pertemuan, dari kelas sampai polimorfisme' },
+    ],
+  },
+  {
+    id: 'micro',
+    kind: 'game',
+    title: 'Panjat Tebing Strukdat',
+    short: 'Lima kelompok balapan memanjat tebing dengan menjawab soal Singly Linked List dari HP.',
+    role: 'Fullstack developer',
+    period: 'Microteaching, kelas XI',
+    text: 'Game kelas real-time untuk materi Singly Linked List. Guru memproyeksikan tebingnya, sedangkan tiap kelompok menjawab dari HP. Jawaban benar membuat pemanjatnya naik satu simpul.',
+    highlights: [
+      'Satu pertandingan 15 menit di dalam sesi 35 menit, dengan lima kelompok dan sepuluh simpul.',
+      'Soalnya berupa menyusun potongan kode C++: sisip, hapus, dan telusur node.',
+      'Setiap tiga jawaban membuka kotak berisi dua skill acak dari 30 skill, dan tas menampung enam.',
+      'Papan guru dan HP siswa tersinkron langsung lewat Socket.IO.',
+    ],
+    stackGroups: {
+      Frontend: ['React', 'SVG'],
+      'Real-time': ['Socket.IO', 'Supabase Realtime'],
+    },
+    image: 'micro-tebing',
+    links: [
+      { href: 'https://multiplayeredugame.vercel.app', label: 'Buka gamenya' },
+      { href: 'https://github.com/akbarimron/RealTIme_MultiplayerEDUGAME', label: 'GitHub' },
+    ],
+    shots: [
+      { image: 'micro-tebing', title: 'Layar guru: lima pemanjat di tebing' },
+      { image: 'micro-hp', title: 'Layar HP dua kelompok saat menjawab' },
+    ],
+  },
+  {
+    id: 'kulityea',
+    title: 'KulitYea Photobooth',
+    short: 'Photobooth mode kios untuk KulitYea: jepret, pilih frame, lalu ambil hasilnya lewat kode QR.',
+    role: 'Web developer, bersama tim KulitYea',
+    period: '2026',
+    text: 'Photobooth berbasis web untuk KulitYea, produk tim kami dari kulit buah kering yang memperoleh pendanaan Rise Up Fest. Berjalan dalam mode kios dan tersambung ke kamera Canon.',
+    highlights: [
+      'Lima langkah: mulai, foto, pilih frame, atur foto, dan hasil.',
+      'Jumlah foto dan hitung mundur (3, 5, 7, atau 10 detik) bisa diatur, dan tiap foto boleh diulang satu kali.',
+      'Hasilnya disimpan ke Google Drive dan dibagikan ke pengunjung lewat kode QR.',
+    ],
+    stackGroups: {
+      Aplikasi: ['Next.js', 'TypeScript'],
+      Integrasi: ['Kamera Canon', 'Google Drive', 'Kode QR'],
+    },
+    image: 'kulityea-atur',
+    links: [
+      { href: 'https://kulityea.vercel.app', label: 'Buka photobooth' },
+      { href: 'https://github.com/akbarimron/kulityea', label: 'GitHub' },
+    ],
+    shots: [
+      { image: 'kulityea-atur', title: 'Atur jumlah foto dan hitung mundur' },
+      { image: 'riseup-photobooth', title: 'Dokumentasi tim di Rise Up Fest' },
+      { image: 'kulityea-web', title: 'Halaman mulai di layar kios' },
+      { image: 'design-kulityea-kemasan', title: 'Kemasan KulitYea' },
+    ],
+  },
+  {
+    id: 'quickchat',
+    title: 'quickchat',
+    short: 'Pembungkus WhatsApp Web untuk Windows yang ditulis dengan Rust. Berkas exe-nya 1,22 MB.',
+    role: 'Pembuat',
+    period: 'Des 2026',
+    text: 'Aplikasi desktop ringan untuk membuka WhatsApp Web di Windows tanpa Electron. Jendelanya ditulis langsung dengan Rust dan Win32, sedangkan halamannya memakai WebView2 bawaan Windows. Proyek tidak resmi, tidak berafiliasi dengan WhatsApp.',
+    highlights: [
+      'Berkas exe 1,22 MB. Proses utamanya memakai sekitar 3 sampai 4 MB RAM, di luar WebView2.',
+      'Ditulis dengan Rust murni memakai winit, wry, dan Win32.',
+      'Saat ditutup, aplikasinya turun ke tray dan tetap berjalan.',
+    ],
+    stackGroups: {
+      Aplikasi: ['Rust', 'winit', 'wry'],
+      Windows: ['Win32', 'WebView2'],
+    },
+    image: 'quickchat-masuk',
+    links: [{ href: 'https://github.com/akbarimron/quickchat', label: 'GitHub' }],
+    shots: [{ image: 'quickchat-masuk', title: 'Layar masuk quickchat (kode QR ditutup)' }],
   },
 ]
 
-export const visibleProjects = projects.filter((p) => !p.hidden)
+// Urutan tampil di deck proyek beranda
+const order = [
+  'speakprep', 'aragonica', 'codegarage', 'micro', 'kulityea', 'aragonica-web', 'quickchat', 'palta67',
+  'litabmas', 'dppm', 'penaguru', 'studyduel', 'multiverse', 'grimoire', 'room404', 'homeserver',
+]
+const rank = (p) => (order.includes(p.id) ? order.indexOf(p.id) : order.length)
+
+export const visibleProjects = projects.filter((p) => !p.hidden).sort((a, b) => rank(a) - rank(b))
 
 // Daftar teknologi datar untuk kartu
 export const techOf = (p) => (p.stackGroups ? Object.values(p.stackGroups).flat() : p.stack ?? [])

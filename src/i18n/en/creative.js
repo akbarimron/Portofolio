@@ -21,7 +21,6 @@ export const creative = {
   },
   model3d: {
     text: 'Modelling and rendering in 3D: logos, buildings, rooms, and dioramas, complete with lighting and materials.',
-    tools: '3D modelling and rendering',
     items: [
       { title: '3D UPI Dormitory Adhyayana Cabinet 2025 Logo' },
       { title: '3D UPI Dormitory Building' },
@@ -33,9 +32,8 @@ export const creative = {
   },
   motion: {
     text: 'Motion graphics and narrative animation: animated twibbons, logo entrances, mograph, and STEM-based storytelling video.',
-    tools: 'Motion graphics and animation',
     items: [
-      { title: 'Portfolio Intro Motion Graphic (30 seconds)' },
+      { title: 'Portfolio Opening Film (45 seconds)' },
       { title: 'Dormitory Orientation 2025 Twibbon' },
       { title: 'DPM KEMAKOM UPI 2025 Logo Entrance' },
       { title: 'Aspiration Outreach Animated Mograph' },
@@ -48,7 +46,6 @@ export const creative = {
   },
   design: {
     text: 'Design and illustration assets: posters, vector art, mascots, app UI design, maps, and logos.',
-    tools: 'Graphic design and illustration',
     items: [
       { title: 'Brutalism Calisthenics Poster: No Weights, Pills, Shakes' },
       {

@@ -43,10 +43,9 @@ export default function LangProvider({ children }) {
     [lang],
   )
 
-  // tab, pembaca layar, dan hasil pencarian ikut bahasa yang dipilih
+  // pembaca layar dan hasil pencarian ikut bahasa yang dipilih; judul tab diatur per halaman di App
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = t('meta.title')
     document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'))
   }, [lang, t])
 

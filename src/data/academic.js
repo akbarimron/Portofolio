@@ -8,16 +8,16 @@ export const academic = {
   },
   focus: [
     { title: 'Computational Thinking', text: 'Memecah masalah rumit menjadi langkah yang bisa diajarkan.' },
-    { title: 'Web & Software Development', text: 'Frontend reaktif, backend, REST dan WebSocket.' },
+    { title: 'Web dan Software Development', text: 'Frontend reaktif, backend, REST dan WebSocket.' },
     { title: 'Interactive Multimedia', text: 'Alat belajar interaktif, simulasi 3D, dan gamifikasi.' },
-    { title: 'Motion Graphic & 3D', text: 'Animasi, pemodelan 3D, dan penyuntingan video.' },
+    { title: 'Motion Graphic dan 3D', text: 'Animasi, pemodelan 3D, dan penyuntingan video.' },
   ],
   courses: [
-    'Algoritma & Pemrograman',
+    'Algoritma dan Pemrograman',
     'Struktur Data',
     'Sistem Operasi',
     'Jaringan Komputer',
     'Rekayasa Perangkat Lunak',
-    'Interaksi Manusia & Komputer',
+    'Interaksi Manusia dan Komputer',
   ],
 }

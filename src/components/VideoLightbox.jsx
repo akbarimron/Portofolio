@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'motion/react'
 import { CloseIcon, ExternalIcon } from './ui/Icons'
 import { autoplay, toEmbed } from '../lib/embed'
 import { useLang } from '../i18n/context'
-import { ease, dur } from '../lib/motion'
 
 // Cinema-style popup for one video: the player fills the frame and starts at once
 // (the click that opened it counts as the user gesture browsers ask for). Arrow keys
@@ -28,7 +26,7 @@ export default function VideoLightbox({ items, start = 0, onClose }) {
     if (e.key === 'ArrowRight') { e.preventDefault(); step(1) }
     if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1) }
   }
-  const nav = 'grid size-12 place-items-center rounded-full border border-paper/20 text-paper transition-colors hover:border-royal hover:bg-royal disabled:opacity-30'
+  const btn = 'btn press bg-paper text-ink hover:bg-royal hover:text-surface'
 
   return (
     <dialog
@@ -37,23 +35,17 @@ export default function VideoLightbox({ items, start = 0, onClose }) {
       onClose={onClose}
       onKeyDown={onKeyDown}
       onClick={(e) => e.target === ref.current && ref.current.close()}
-      className="m-0 h-dvh max-h-none w-dvw max-w-none bg-transparent p-3 backdrop:bg-[#0c0906]/90 backdrop:backdrop-blur-sm md:p-8"
+      className="on-dark m-0 h-dvh max-h-none w-dvw max-w-none bg-transparent p-3 backdrop:bg-ink-deep/95 md:p-8"
     >
       <div className="mx-auto flex h-full max-w-6xl flex-col justify-center gap-4" onClick={(e) => e.target === e.currentTarget && ref.current.close()}>
-        <div className="flex items-center justify-between gap-4 text-paper">
-          <p className="min-w-0 truncate text-lg font-semibold md:text-xl">{item.title}</p>
-          <button type="button" autoFocus onClick={() => ref.current.close()} aria-label={t('close')} className={nav}>
+        <div className="flex items-end justify-between gap-4 text-paper">
+          <p key={item.url} className="wipe-text min-w-0 text-[clamp(1.4rem,2.6vw,2.4rem)] font-extrabold leading-[1.05] tracking-[-0.025em]">{item.title}</p>
+          <button type="button" autoFocus onClick={() => ref.current.close()} aria-label={t('close')} className="press grid size-12 shrink-0 place-items-center rounded-[4px] bg-paper text-ink hover:bg-royal hover:text-surface">
             <CloseIcon />
           </button>
         </div>
 
-        <motion.div
-          key={item.url}
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: dur.base, ease }}
-          className="overflow-hidden rounded-2xl bg-black shadow-[0_40px_120px_-30px_rgb(255_90_31/0.45)]"
-        >
+        <div key={i} className="wipe-in overflow-hidden rounded-b-[4px] border-t-[14px] border-royal bg-black">
           {embed.kind === 'file' ? (
             <video src={embed.src} poster={embed.poster} controls autoPlay playsInline className="aspect-video w-full" />
           ) : (
@@ -66,17 +58,17 @@ export default function VideoLightbox({ items, start = 0, onClose }) {
               className={`w-full border-0 ${embed.kind === 'tall' ? 'mx-auto block h-[75dvh] max-w-[420px]' : 'aspect-video'}`}
             />
           )}
-        </motion.div>
+        </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 text-paper">
-          <a href={embed.watch ?? item.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-paper/80 hover:text-royal">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-paper">
+          <a href={embed.watch ?? item.url} target="_blank" rel="noreferrer" className="textlink press hover:text-surface">
             {t('video.open')} <ExternalIcon />
           </a>
           {videos.length > 1 && (
-            <div className="flex items-center gap-3">
-              <span className="text-sm tabular-nums text-paper/70">{i + 1} / {videos.length}</span>
-              <button type="button" onClick={() => step(-1)} aria-label={t('video.prev')} className={nav}>&larr;</button>
-              <button type="button" onClick={() => step(1)} aria-label={t('video.next')} className={nav}>&rarr;</button>
+            <div className="flex flex-wrap items-center gap-3 max-sm:w-full">
+              <span className="tabular-nums max-sm:w-full">{t('work.of', { i: i + 1, n: videos.length })}</span>
+              <button type="button" onClick={() => step(-1)} className={`${btn} max-sm:flex-1 max-sm:px-3`}>{t('video.prev')}</button>
+              <button type="button" onClick={() => step(1)} className={`${btn} max-sm:flex-1 max-sm:px-3`}>{t('video.next')}</button>
             </div>
           )}
         </div>

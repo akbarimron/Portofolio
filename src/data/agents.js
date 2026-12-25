@@ -1,13 +1,5 @@
-// Section "Kerja dengan agen AI" di beranda.
-// Angka vault dihitung dari /srv/obsidian/College oleh tools/vault-graph.mjs (14 Des 2026),
-// jumlah skill = baris tabel di catatan "Master Skill Directory". Hitung ulang sebelum mengubahnya.
-export const vaultStats = [
-  { id: 'notes', value: 625, label: 'catatan di vault Obsidian' },
-  { id: 'links', value: 1871, label: 'tautan antar-catatan' },
-  { id: 'ai', value: 84, label: 'catatan di folder AI Tools' },
-  { id: 'skills', value: 90, label: 'skill tercatat di Master Skill Directory' },
-]
-
+// Agen AI dan alatnya: dipakai section Kesukaan di beranda dan gambar tulisan blog.
+// Isinya tercatat di vault (catatan "Master Skill Directory").
 export const agentGroups = [
   {
     id: 'agents',
@@ -34,5 +26,3 @@ export const agentGroups = [
     note: 'Paket instruksi yang bisa dipakai ulang untuk menjaga kualitas desain, kode, dan otomasi.',
   },
 ]
-
-export const agentGraph = { image: 'graph-ai-tools', notes: 114, links: 295 }

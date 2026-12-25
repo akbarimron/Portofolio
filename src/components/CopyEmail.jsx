@@ -23,15 +23,15 @@ export default function CopyEmail() {
   }
 
   return (
-    <div className="mt-8 space-y-4">
+    <div className="mt-7">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <a href={`mailto:${profile.email}`} className="text-xl font-medium underline decoration-sky decoration-2 underline-offset-8 hover:text-royal">
+        <a href={`mailto:${profile.email}`} className="textlink press text-xl hover:text-royal">
           {profile.email}
         </a>
         <button
           type="button"
           onClick={copy}
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-mist px-4 text-sm font-medium transition-colors hover:bg-ice"
+          className="press inline-flex min-h-11 items-center gap-2 rounded-[4px] border-2 border-hint px-4 font-medium hover:border-ink hover:bg-ice"
         >
           {state === 'copied' ? <CheckIcon /> : <CopyIcon />}
           {state === 'copied' ? t('copy.copied') : t('copy.copy')}
@@ -44,7 +44,7 @@ export default function CopyEmail() {
         href={profile.links.Instagram}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex min-h-11 items-center gap-2 text-lg font-medium hover:text-royal"
+        className="textlink press mt-2 text-lg hover:text-royal"
       >
         {t('copy.instagram', { user: profile.instagram })} <ExternalIcon />
       </a>

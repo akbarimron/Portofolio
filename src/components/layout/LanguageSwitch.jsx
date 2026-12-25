@@ -1,12 +1,10 @@
-import { motion } from 'motion/react'
 import { useLang } from '../../i18n/context'
-import { ease, dur } from '../../lib/motion'
 
 const CODES = ['id', 'en']
 
-// One button that flips the language. Both codes are shown so the visitor sees
-// what is active and what the click will switch to; the label names the target.
-export default function LanguageSwitch() {
+// One button that flips the language. Both codes are shown: the heavy one is active,
+// and the label names the language a click will switch to.
+export default function LanguageSwitch({ className = '' }) {
   const { lang, setLang, t } = useLang()
   const other = lang === 'id' ? 'en' : 'id'
 
@@ -15,26 +13,13 @@ export default function LanguageSwitch() {
       type="button"
       onClick={() => setLang(other)}
       aria-label={`${t('lang.switch')}: ${t(`lang.${other}`)}`}
-      className="grid min-h-11 place-items-center rounded-full px-0.5"
+      className={`press flex min-h-11 items-center gap-1.5 px-2 text-sm ${className}`}
     >
-      <span aria-hidden="true" className="flex rounded-full bg-ice p-0.5">
-        {CODES.map((code) => (
-          <span
-            key={code}
-            lang={code}
-            className={`relative isolate rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${lang === code ? 'text-canvas' : 'text-body'}`}
-          >
-            {lang === code && (
-              <motion.span
-                layoutId="lang-pill"
-                transition={{ duration: dur.base, ease }}
-                className="absolute inset-0 -z-10 rounded-full bg-ink"
-              />
-            )}
-            {code.toUpperCase()}
-          </span>
-        ))}
-      </span>
+      {CODES.map((code) => (
+        <span key={code} aria-hidden="true" lang={code} className={`border-b-[3px] transition-[font-weight,border-color] duration-200 ${lang === code ? 'border-royal font-bold' : 'border-transparent font-normal'}`}>
+          {code.toUpperCase()}
+        </span>
+      ))}
     </button>
   )
 }

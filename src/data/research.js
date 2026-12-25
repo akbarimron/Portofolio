@@ -45,7 +45,7 @@ export const research = [
     stackGroups: {
       Frontend: ['React.js', 'HTML', 'CSS', 'JavaScript'],
       'Backend dan data': ['REST API', 'PostgreSQL'],
-      Infrastruktur: ['Docker', 'Git & GitHub'],
+      Infrastruktur: ['Docker', 'Git dan GitHub'],
     },
     image: 'rapat-litabmas-2',
     links: [

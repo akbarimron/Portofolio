@@ -2,14 +2,15 @@
 // Array (highlights, shots, links) digabung per indeks, jadi gambar dan URL tidak perlu diulang.
 import { R } from '../merge'
 
-const web = { Frontend: ['React.js', 'HTML', 'CSS', 'JavaScript'], 'Backend and data': ['REST API', 'PostgreSQL'], Infrastructure: ['Docker', 'Git & GitHub'] }
+const web = { Frontend: ['React.js', 'HTML', 'CSS', 'JavaScript'], 'Backend and data': ['REST API', 'PostgreSQL'], Infrastructure: ['Docker', 'Git and GitHub'] }
 
 export const projects = {
   speakprep: {
+    short: 'Practise spoken English with an AI partner that answers out loud, right away.',
     period: 'Nov 2026',
     text: 'Real-time AI English speaking studio powered by the Gemini Live API: duplex low-latency voice conversation with 30 live voices, 18 neural voices, 13 expressive personalities, regional accents, and multimodal IELTS Band 1.0-9.0 grading.',
     highlights: [
-      'Full-duplex WebSocket audio streaming directly in the browser via Gemini Live API (16 kHz / 24 kHz PCM) with seamless auto-reconnect.',
+      'Full-duplex WebSocket audio streaming directly in the browser via Gemini Live API (16 kHz / 24 kHz PCM) and an automatic reconnect when the line drops.',
       'Three voice engines: 30 Gemini Live voices, 18 Edge Neural voices, and a direct browser bridge for local or tunneled VoiceStudio.',
       '13 expressive personalities, selectable accents (American, Brooklyn NYC, British, Australian, Irish, Indian), plus uncensored banter and no-apology debate toggles.',
       'Multimodal audio and transcript evaluation scoring IELTS Bands 1.0-9.0 with line-by-line upgrades and vocabulary drills.',
@@ -17,8 +18,8 @@ export const projects = {
     ],
     stackGroups: R({
       Frontend: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4'],
-      'AI & Backend': ['Google Gemini Live API', 'Firebase Auth & Firestore', 'Edge Neural TTS'],
-      Infrastructure: ['Home server (systemd)', 'Cloudflare Tunnel', 'Git & GitHub'],
+      'AI and backend': ['Google Gemini Live API', 'Firebase Auth and Firestore', 'Edge Neural TTS'],
+      Infrastructure: ['Home server (systemd)', 'Cloudflare Tunnel', 'Git and GitHub'],
     }),
     links: [{ label: 'Try the web app' }],
     shots: [
@@ -29,6 +30,7 @@ export const projects = {
     ],
   },
   'aragonica-web': {
+    short: "Aragonica's promo site: a 3D ship that comes apart into its pieces as you scroll.",
     title: 'Aragonica Expedition (web)',
     period: 'Dec 2026',
     text: 'Promo site for the Aragonica game: a 3D research ship that comes apart into its parts as you scroll, then a gallery of competition photos in frames floating in 3D space.',
@@ -51,6 +53,7 @@ export const projects = {
     ],
   },
   homeserver: {
+    short: 'A laptop I turned into a 24-hour server. The site you are reading runs on it.',
     title: 'Personal Home Server',
     period: 'Nov 2026 - present',
     text: 'A laptop turned into a 24/7 personal server. It runs this portfolio, per-subdomain static hosting, SpeakPrep, and personal note sync services.',
@@ -65,12 +68,14 @@ export const projects = {
       Network: ['Caddy', 'Cloudflare Tunnel', 'Tailscale'],
       Apps: ['Node.js', 'React', 'TypeScript', 'Syncthing'],
     }),
+    image: 'homeserver-cover-en',
     links: [{ label: 'A site hosted on it' }],
     shots: [
-      { title: 'Service map: public through Cloudflare Tunnel, private through Tailscale' },
+      { image: 'homeserver-cover-en', title: 'Service map: public through Cloudflare Tunnel, private through Tailscale' },
     ],
   },
   dppm: {
+    short: 'The official DPPM UPI site: research groups, announcements, and document downloads.',
     text: 'Official website of UPI’s Directorate of Research and Community Service (DPPM): an information hub for research programs, a research group directory, announcements, and official documents for the academic community.',
     highlights: [
       'Research group directory with search and filtering by leader and year.',
@@ -82,6 +87,7 @@ export const projects = {
     shots: [{ title: 'Research page' }, { title: 'Research Group Directory' }, { title: 'Document Downloads' }, { title: 'Official Announcements' }],
   },
   litabmas: {
+    short: 'Where UPI lecturers submit proposals and report on their research.',
     title: 'UPI Litabmas Information System',
     period: 'May 2026 - present (internship)',
     text: 'DPPM UPI’s official platform for submitting proposals and reporting on research and community service, actively used by lecturers across UPI and managed through an admin panel.',
@@ -96,6 +102,7 @@ export const projects = {
     shots: [{ title: 'Program list (lecturer dashboard)' }, { title: 'Admin panel: Config Data' }],
   },
   studyduel: {
+    short: 'Study through live quiz duels, 1 against 1 or 2 against 2.',
     text: 'Duel-based mobile learning app: players face off on questions live in 1 vs 1, 2 vs 2, and offline modes. Entered in LIDM 2026, Digital Education Technology Innovation category.',
     highlights: [
       'Three battle modes: 1 vs 1, 2 vs 2, and offline, with a choice of subject, grade, and difficulty.',
@@ -114,6 +121,7 @@ export const projects = {
     ],
   },
   penaguru: {
+    short: "A teacher's workspace on the phone: class journal, report cards, and an AI assistant.",
     period: 'Mobile Programming (IK300), 2026',
     text: 'A workspace app for vocational and senior high school teachers to log class journals, compile report cards, and get teaching-strategy advice from an AI assistant. A final project replacing the Mobile Programming exam, Group 3.',
     highlights: [
@@ -126,7 +134,7 @@ export const projects = {
     stackGroups: R({
       App: ['React Native (Expo)', 'TypeScript'],
       'Backend and data': ['Supabase PostgreSQL', 'Google Gemini AI'],
-      Infrastructure: ['Vercel', 'Git & GitHub'],
+      Infrastructure: ['Vercel', 'Git and GitHub'],
     }),
     links: [{ label: 'Try the web app' }, { label: 'Showcase site' }, { label: 'Demo video' }, { label: 'GitHub' }],
     shots: [
@@ -140,6 +148,7 @@ export const projects = {
     ],
   },
   room404: {
+    short: 'Horror in a dormitory corridor: collect three voodoo dolls, then escape through the front door.',
     text: 'First-person horror game for an OOP course project. Players walk a dark dormitory hallway to collect three voodoo dolls, then return to the front door to escape.',
     highlights: [
       'Clear mission: collect three voodoo dolls, then leave through the front door.',
@@ -151,6 +160,7 @@ export const projects = {
     shots: [{ title: 'Dormitory hallway' }, { title: 'Corridor and cabinet' }, { title: 'Door to a room' }, { title: 'Room404 video' }],
   },
   multiverse: {
+    short: 'A pixel art board RPG in a city full of school zombies.',
     text: 'A 2D 16-bit pixel-art board-crawler RPG. The player is cast into a multiverse that twists city streets into an adventure board full of school zombies, demons, and strange occurrences, and must survive to find the way home.',
     highlights: [
       'Branching board exploration: pick a route through combat tiles, mystery chests, shops, and rest stops.',
@@ -171,6 +181,7 @@ export const projects = {
     ],
   },
   grimoire: {
+    short: 'A turn-based RPG where answers about searching and sorting are your weapon.',
     period: 'Educational Game Development, Group 3',
     text: 'A 2D turn-based educational RPG for learning search and sorting algorithms. The player is Aegis, a scholar knight who restores The Great Index from the Chaos King through questions, puzzles, and battles.',
     highlights: [
@@ -195,27 +206,98 @@ export const projects = {
     ],
   },
   aragonica: {
+    short: 'A whole class steers a research ship to restore a coral reef, using a self-built ESP32 controller.',
     period: '1st Place Learning Innovation, IMPACT 2026',
     role: 'Game developer, IoT gamepad',
-    text: 'A first-person 3D game themed on the sea and coral reefs. Players lead a science expedition aboard a research vessel. It plays with keyboard and mouse or a self-built wireless controller.',
+    text: 'A first-person 3D game about the sea and its coral reefs. A whole class leads a science expedition from one research ship, with one laptop, one projector, and one self-built wireless controller. Made together with Tasya Alya Kamila.',
     highlights: [
-      'An educational 3D game played in first person aboard a research vessel.',
-      'IoT gamepad: a self-built wireless controller based on the ESP32.',
-      '1st Place Learning Innovation at IMPACT 2026.',
+      'Five phases: navigation and anchoring, a dive with a pH scanner, observing carbon emissions, a molecule lab, then seagrass and Biorock restoration.',
+      "The chemistry is part of the play: Henry's Law, molecular shapes (VSEPR), and how CaCO3 forms.",
+      'A wireless ESP32 controller with two joysticks and eight buttons, linked over ESP-NOW to a USB dongle, no internet needed.',
+      '1st Place Learning Innovation at IMPACT 2026, Universitas Maritim Raja Ali Haji.',
     ],
     stackGroups: R({
-      Game: ['Unity', 'C#'],
-      'IoT gamepad': ['ESP32'],
+      Game: ['Unity 6', 'C#'],
+      'IoT gamepad': ['ESP32-WROOM-32D', 'ESP-NOW', '18650 battery', 'TP4056'],
     }),
+    links: [{ label: 'Open the web version' }],
     shots: [
-      { title: 'Deck of the research vessel flying the UPI flag' },
-      { title: 'Steering the research vessel' },
+      { title: 'KM Maritim I on the open sea' },
+      { title: 'Coastal village and lighthouse' },
       { title: 'Wheelhouse' },
+      { title: 'Coral reef' },
+      { title: 'Biorock frame on the sea bed' },
+      { title: 'Molecule lab: CO2, H2O, and CaCO3' },
+      { title: 'The rig that emits the carbon' },
+      { title: 'The ESP32 controller we built' },
+      { title: 'Deck of the research vessel flying the UPI flag' },
     ],
   },
+  codegarage: {
+    short: 'Students repair broken taxis by typing the Java code themselves.',
+    role: 'Game developer',
+    period: 'Learning media for OOP, grade 10',
+    text: 'A 2D Unity game that teaches object-oriented programming through Problem Based Learning. Each lesson opens one garage with one damage report, and students type real Java to fix it.',
+    highlights: [
+      'A small Java interpreter written in C# (lexer, parser, runtime), so student code really runs inside the game.',
+      'The work cycle in the garage: predict, write, run, then explain the evidence.',
+      'Four cases: classes and objects, encapsulation, inheritance, and polymorphism, plus ten test tracks for free practice.',
+      "A teacher dashboard on a local server to open lessons and read each group's trail.",
+    ],
+    stackGroups: R({ Game: ['Unity 6', 'C#', 'Self-written Java interpreter'], 'Teacher dashboard': ['Node.js', 'Express', 'SQLite'] }),
+    shots: [
+      { title: 'Garage town: one garage per lesson' },
+      { title: 'Case board: the damage report from the taxi owner' },
+      { title: 'Engine bay: code is fixed, then tested' },
+      { title: 'Test track: the taxi is driven by code' },
+      { title: 'Four lesson doors, from classes to polymorphism' },
+    ],
+  },
+  micro: {
+    title: 'Panjat Tebing Strukdat',
+    short: 'Five groups race up a cliff by answering Singly Linked List questions on their phones.',
+    role: 'Fullstack developer',
+    period: 'Microteaching, grade 11',
+    text: 'A real-time classroom game about the Singly Linked List. The teacher projects the cliff while each group answers on a phone. A correct answer moves their climber up one node.',
+    highlights: [
+      'A 15-minute match inside a 35-minute session, with five groups and ten nodes.',
+      'Questions are pieces of C++ to put in order: inserting, deleting, and walking through nodes.',
+      'Every three answers open a box with two random skills out of 30, and the bag holds six.',
+      "The teacher's board and the students' phones stay in sync over Socket.IO.",
+    ],
+    links: [{ label: 'Open the game' }],
+    shots: [{ title: "Teacher's screen: five climbers on the cliff" }, { title: 'Phone screens of two groups while answering' }],
+  },
+  kulityea: {
+    short: 'A kiosk photo booth for KulitYea: shoot, pick a frame, then collect the result with a QR code.',
+    role: 'Web developer, with the KulitYea team',
+    text: "A web photo booth for KulitYea, our team's product made from dried fruit peel, funded through Rise Up Fest. It runs in kiosk mode and connects to a Canon camera.",
+    highlights: [
+      'Five steps: start, shoot, pick a frame, arrange the photos, and result.',
+      'The number of photos and the countdown (3, 5, 7, or 10 seconds) are adjustable, and each photo can be retaken once.',
+      'Results are stored on Google Drive and shared with visitors through a QR code.',
+    ],
+    stackGroups: R({ App: ['Next.js', 'TypeScript'], Integrations: ['Canon camera', 'Google Drive', 'QR code'] }),
+    links: [{ label: 'Open the photo booth' }],
+    shots: [{ title: 'Set the number of photos and the countdown' }, { title: 'The team at Rise Up Fest' }, { title: 'Start page on the kiosk screen' }, { title: 'KulitYea packaging' }],
+  },
+  quickchat: {
+    short: 'A WhatsApp Web wrapper for Windows written in Rust. The exe is 1.22 MB.',
+    role: 'Author',
+    period: 'Dec 2026',
+    text: 'A light desktop app that opens WhatsApp Web on Windows without Electron. The window is written directly in Rust and Win32, and the page uses the WebView2 that ships with Windows. Unofficial, not affiliated with WhatsApp.',
+    highlights: [
+      'A 1.22 MB exe. The host process uses about 3 to 4 MB of RAM, not counting WebView2.',
+      'Written in pure Rust with winit, wry, and Win32.',
+      'Closing it sends the app to the tray, where it keeps running.',
+    ],
+    stackGroups: R({ App: ['Rust', 'winit', 'wry'], Windows: ['Win32', 'WebView2'] }),
+    shots: [{ title: 'The quickchat sign-in screen (QR code covered)' }],
+  },
   palta67: {
-    title: 'PALTA67 — Anti-Gambling EduSim',
-    role: 'Game Programmer & Systems Designer',
+    short: "A slot machine simulation that shows how online gambling keeps its players' money.",
+    title: 'PALTA67: Anti-Gambling EduSim',
+    role: 'Game Programmer and Systems Designer',
     period: 'Nov 2026',
     text: 'A Unity 6 2D educational simulation game built for DKV UPI that exposes the manipulative UX of online slot gambling and predatory loans (pinjol): from free spins and early MAXWIN baits to shifting cashout minimums that stay out of reach.',
     highlights: [
@@ -230,7 +312,7 @@ export const projects = {
     }),
     links: [{ label: 'GitHub' }],
     shots: [
-      { title: 'PALTA67 slot reel & initial free spin phase' },
+      { title: 'PALTA67 slot reel and initial free spin phase' },
       { title: 'E-Wallet Top-Up modal (Rp10.000 - Rp50.000)' },
       { title: 'Early-round MAXWIN! bait victory banner' },
       { title: 'Rigged LOSS! phase with shifting Rp50.000 cashout minimum' },

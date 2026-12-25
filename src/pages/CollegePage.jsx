@@ -12,7 +12,7 @@ export default function CollegePage() {
 
   return (
     <>
-      <PageHero title={t('collegePage.title')} intro={t('collegePage.intro')} jumps={jumps} />
+      <PageHero title={t('collegePage.title')} intro={t('collegePage.intro')} label={t('page.jump')} jumps={jumps} />
       <Academic />
       <Experience />
       <Honors />

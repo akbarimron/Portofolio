@@ -1,8 +1,7 @@
-// Graf tautan vault Obsidian: membaca semua [[wikilink]] di vault lalu menggambar grafnya sebagai SVG,
-// plus stats.json (jumlah catatan, tautan, hub). Angka di src/data/agents.js berasal dari sini.
+// Graf tautan vault Obsidian: membaca semua [[wikilink]] di vault, lalu menulis vault3d.json (dipakai
+// section Kesukaan dan blog, salin ke src/data/), gambar SVG datar, dan stats.json (jumlah catatan, tautan, hub).
 //   npm i --no-save d3-force
 //   node tools/vault-graph.mjs /srv/obsidian/College out/
-// SVG lalu dijadikan WebP (Chromium headless + ffmpeg) ke public/images/blog/.
 // Folder .obsidian, .trash, copilot (riwayat chat plugin) dan thumbnails tidak dihitung.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -178,6 +177,39 @@ function folderGraph(test, file, labelMin, W = 1400, H = 900) {
   const labels = ns.filter((n) => n.inside).sort((a, b) => b.deg - a.deg).slice(0, labelMin)
   fs.writeFileSync(path.join(out, file), svg(ns, ls, W, H, { labels, edgeOpacity: 0.5 }))
   return { notes: ns.length, inside: ns.filter((n) => n.inside).length, links: ls.length, labelled: labels.length }
+}
+// 3. the whole vault in 3D for the site (src/data/vault3d.json): a small force layout of our own,
+// because d3-force only works in two dimensions. Only hub titles from the AI Tools folder are kept.
+{
+  const n = nodes.length, r = ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(7)
+  const P = nodes.map((d) => { const k = d.ai ? 0.35 : 1; return [(r() - 0.5) * 300 * k, (r() - 0.5) * 300 * k, (r() - 0.5) * 300 * k] })
+  const V = P.map(() => [0, 0, 0])
+  for (let it = 0; it < 420; it++) {
+    const cool = 1 - it / 460
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], dz = P[i][2] - P[j][2], d2 = dx * dx + dy * dy + dz * dz + 30
+      if (d2 > 60000) continue
+      const f = 46 / d2 / Math.sqrt(d2) * 8
+      V[i][0] += dx * f; V[i][1] += dy * f; V[i][2] += dz * f; V[j][0] -= dx * f; V[j][1] -= dy * f; V[j][2] -= dz * f
+    }
+    for (const l of links) {
+      const a = P[l.source], b = P[l.target], dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], d = Math.hypot(dx, dy, dz) || 1
+      const f = ((d - 24) / d) * 0.045 / Math.sqrt(Math.min(nodes[l.source].deg, nodes[l.target].deg) || 1) * 1.6
+      V[l.source][0] += dx * f; V[l.source][1] += dy * f; V[l.source][2] += dz * f; V[l.target][0] -= dx * f; V[l.target][1] -= dy * f; V[l.target][2] -= dz * f
+    }
+    for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { V[i][k] = (V[i][k] - P[i][k] * (nodes[i].deg ? 0.004 : 0.0025)) * 0.86; P[i][k] += V[i][k] * cool }
+  }
+  const R = Math.max(...P.map((p, i) => (nodes[i].deg ? Math.hypot(...p) : 0)))
+  const g = (d) => (d.ai ? 1 : d.top === '3_Projects' ? 2 : d.top === '2_College' ? 3 : 0)
+  const clean = (t) => t.replace(/^[0-9_ ]+/, '').replace(/\s*\([^)]*\)\s*$/, '')
+  const seen = new Set()
+  const hubs = nodes.map((d, i) => [i, d]).filter(([, d]) => d.ai && !/^Ringkasan/.test(clean(d.title))).sort((a, b) => b[1].deg - a[1].deg)
+    .filter(([, d]) => !seen.has(clean(d.title)) && seen.add(clean(d.title))).slice(0, 14)
+  fs.writeFileSync(path.join(out, 'vault3d.json'), JSON.stringify({
+    counted: stats.generatedAt, notes: n, links: links.length, mentions: occurrences, ai: stats.aiToolsNotes,
+    nodes: P.flatMap((p, i) => [...p.map((v) => Math.round(Math.max(-1.3, Math.min(1.3, v / R)) * 1000)), nodes[i].deg, g(nodes[i])]),
+    edges: links.flatMap((l) => [l.source, l.target]), labels: Object.fromEntries(hubs.map(([i, d]) => [i, clean(d.title)])),
+  }))
 }
 stats.aiToolsGraph = folderGraph((n) => n.ai, 'ai-tools-graph.svg', 16)
 stats.projectsGraph = folderGraph((n) => n.top === '3_Projects', 'projects-graph.svg', 14)

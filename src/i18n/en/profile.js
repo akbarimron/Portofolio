@@ -1,5 +1,6 @@
 // Penimpa bahasa Inggris untuk data/profile.js, academic.js, stack.js, documents.js
 export const profile = {
+  role: 'Web and Software Developer, Motion Designer, Video Editor, 3D Artist',
   summary:
     'I build websites and software, then bring them to life through motion graphics, video, and 3D design. Computer Science Education student at UPI, Bandung.',
 }
@@ -25,7 +26,7 @@ export const academic = {
     { text: 'Animation, 3D modelling, and video editing.' },
   ],
   courses: [
-    'Algorithms & Programming',
+    'Algorithms and Programming',
     'Data Structures',
     'Operating Systems',
     'Computer Networks',
@@ -36,8 +37,8 @@ export const academic = {
 
 // hanya label yang berubah; nama alat tetap
 export const stack = [
-  { groups: [{ label: 'Languages & frameworks' }, {}] },
-  { cluster: 'Creative & 3D', groups: [{}, { label: 'Motion graphics' }, {}] },
+  { groups: [{ label: 'Languages and frameworks' }, {}] },
+  { cluster: 'Creative and 3D', groups: [{}, { label: 'Motion graphics' }, {}] },
 ]
 
 export const documents = {

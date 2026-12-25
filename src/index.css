@@ -1,52 +1,71 @@
 @import "tailwindcss";
 @import "@fontsource-variable/outfit";
 
-/* Bright palette, no blue. Names are kept from the first design so every component
-   keeps working: `canvas` is the page, `ink` is the main text (and dark buttons),
-   `royal` is the single orange-red accent taken from the IBAF jersey, `sky` is the
-   magenta used for secondary labels. `ink-deep` is the dark tone for media wells and
-   the modal backdrop; `paper` is text placed on top of those dark areas. */
+/* Palette: cream, ink and white, with one accent, the ember red of the IBAF jersey.
+   Names stay from the first design so data and components keep working:
+   `canvas` = the page, `ice` = a slightly deeper cream, `surface` = white, `royal` = the ember accent,
+   `ink-deep` = dark wells behind media, `body` / `hint` = secondary text (both pass AA on canvas). */
 @theme {
   --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
   --color-canvas: #fbf9f5;
-  --color-ice: #f4efe7;
+  --color-ice: #f3ede3;
   --color-surface: #ffffff;
-  --color-elev: #fff1e8;
-  --color-mist: #e7dfd3;
+  --color-mist: #e2d8c9;
   --color-ink: #1b1611;
   --color-ink-deep: #120e0a;
   --color-paper: #fffaf3;
   --color-royal: #d23c07;
-  --color-sky: #c2185b;
-  --color-body: #5a5147;
+  --color-board: #11694a;
+  --color-body: #554c42;
   --color-error-text: #b3261e;
-  --color-hint: #776c61;
+  --color-hint: #6f655a;
   --ease-emph: cubic-bezier(0.05, 0.7, 0.1, 1);
 }
 
 @utility wrap {
   margin-inline: auto;
   width: 100%;
-  max-width: 1320px;
+  max-width: 1440px;
   padding-inline: 1.25rem;
   @media (min-width: 768px) { padding-inline: 2.5rem; }
-  @media (min-width: 1024px) { padding-inline: 5rem; }
+  @media (min-width: 1024px) { padding-inline: max(2.5rem, 5vw); }
 }
 
-@keyframes marquee {
-  to { transform: translateX(-50%); }
+/* every control answers a tap the same way: it is pushed down a little */
+@utility press {
+  transition: transform 0.16s var(--ease-emph), background-color 0.16s, color 0.16s;
+  &:active { transform: translateY(2px) scale(0.985); }
 }
 
-/* Sampul panel kreatif berganti: gambar baru menggeser masuk dari kanan. Hanya transform, supaya
-   dikerjakan GPU dan tidak patah-patah (clip-path dan scale besar memicu repaint tiap frame). */
-@keyframes cover-in {
-  from { transform: translate3d(100%, 0, 0); }
-  to { transform: translate3d(0, 0, 0); }
+/* the two buttons of the site, and the text link that sits next to them */
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 4px;
+  padding-inline: 1.5rem;
+  font-weight: 600;
 }
-.cover-in { animation: cover-in 0.9s var(--ease-emph) both; will-change: transform; }
+@utility textlink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body {
     background: var(--color-canvas);
     color: var(--color-ink);
@@ -54,36 +73,30 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
+  h1, h2, h3 { text-wrap: balance; }
   ::selection { background: var(--color-royal); color: var(--color-canvas); }
-  /* film grain over the whole page: one tiny SVG noise tile, never repainted */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    pointer-events: none;
-    opacity: 0.045;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
   :focus-visible {
-    outline: 2px solid var(--color-royal);
+    outline: 3px solid var(--color-royal);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
+  .on-ember :focus-visible, .on-dark :focus-visible { outline-color: var(--color-paper); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   }
 }
 
-/* Soft ember/periwinkle glow used behind section headings and panels. */
-@utility glow-ember {
-  background-image: radial-gradient(60% 60% at 50% 0%, rgb(255 120 60 / 0.16), transparent 70%);
+/* the next screenshot is pulled over the last one, like a slide in a projector */
+@keyframes wipe-in {
+  from { clip-path: inset(0 0 0 100%); transform: translateX(3%); }
+  to { clip-path: inset(0 0 0 0); transform: none; }
 }
-@utility text-gradient {
-  background-image: linear-gradient(100deg, var(--color-ink) 15%, var(--color-royal) 55%, var(--color-sky) 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.wipe-in { animation: wipe-in 0.75s var(--ease-emph) both; }
+
+/* the open row of the project index makes room for itself */
+@keyframes grow-in { from { max-height: 0; } to { max-height: 14rem; } }
+.grow-in { animation: grow-in 0.4s var(--ease-emph) both; }
+
+@keyframes wipe-text { from { clip-path: inset(0 100% -20% 0); transform: translateX(-18px); } to { clip-path: inset(0 -10% -20% 0); transform: none; } }
+.wipe-text { animation: wipe-text 0.5s var(--ease-emph) both; }

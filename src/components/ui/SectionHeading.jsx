@@ -1,10 +1,6 @@
-import SplitWords from './SplitWords'
+import Heavy from './Heavy'
 
 // Title only. No numbering or eyebrow: the section name is the heading itself.
-export default function SectionHeading({ title, dark = false, className = '' }) {
-  return (
-    <h2 className={`text-[clamp(2rem,4.6vw,3.5rem)] font-semibold leading-[1.05] tracking-tight ${dark ? '' : 'text-ink'} ${className}`}>
-      <SplitWords text={title} />
-    </h2>
-  )
+export default function SectionHeading({ title, as = 'h2', progress, className = '' }) {
+  return <Heavy as={as} text={title} progress={progress} className={`text-[clamp(2.5rem,6.4vw,5.6rem)] leading-[0.95] tracking-[-0.035em] ${className}`} />
 }

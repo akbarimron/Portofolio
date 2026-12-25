@@ -10,8 +10,14 @@ import { creative } from '../data/creative'
 import { stack } from '../data/stack'
 import { documents } from '../data/documents'
 import { posts } from '../data/blog'
-import { vaultStats, agentGroups, agentGraph } from '../data/agents'
+import { agentGroups } from '../data/agents'
 import { experienceDetail, awardDetail } from '../data/details'
+import { voyage } from '../data/voyage'
+import { credits } from '../data/credits'
+import { gym } from '../data/gym'
+import { repos } from '../data/repos'
+import { likes } from '../data/likes'
+import { hki, wall } from '../data/hki'
 import { merge, mergeById } from './merge'
 import * as enProfile from './en/profile'
 import * as enExperience from './en/experience'
@@ -19,21 +25,17 @@ import * as enProjects from './en/projects'
 import * as enCreative from './en/creative'
 import * as enDetails from './en/details'
 import * as enBlog from './en/blog'
+import * as enVoyage from './en/voyage'
+import * as enGym from './en/gym'
+import * as enRepos from './en/repos'
+import * as enLikes from './en/likes'
+import * as enHki from './en/hki'
 
 const indonesian = {
   profile, philosophy, academic, experience, filters, featuredAward, awards, research,
   projects: visibleProjects, creative, stack, documents, experienceDetail, awardDetail,
-  posts, vaultStats, agentGroups, agentGraph,
+  posts, agentGroups, voyage, credits, gym, repos, likes, hki, wall,
 }
-
-// gambar bukti sementara punya versi berlabel Inggris (ph-x -> ph-x-en)
-const localizeProofs = (details) =>
-  Object.fromEntries(
-    Object.entries(details).map(([id, d]) => [
-      id,
-      { ...d, proofs: d.proofs?.map((p) => (p.image?.startsWith('ph-') ? { ...p, image: `${p.image}-en` } : p)) },
-    ]),
-  )
 
 const mergeMap = (base, over) => Object.fromEntries(Object.entries(base).map(([id, d]) => [id, merge(d, over[id])]))
 
@@ -51,11 +53,17 @@ const english = {
   projects: mergeById(visibleProjects, enProjects.projects),
   research: mergeById(research, enProjects.research),
   creative: mergeById(creative, enCreative.creative),
-  experienceDetail: localizeProofs(mergeMap(experienceDetail, enDetails.experienceDetail)),
-  awardDetail: localizeProofs(mergeMap(awardDetail, enDetails.awardDetail)),
+  experienceDetail: mergeMap(experienceDetail, enDetails.experienceDetail),
+  awardDetail: mergeMap(awardDetail, enDetails.awardDetail),
   posts: mergeById(posts, enBlog.posts),
-  vaultStats: merge(vaultStats, enBlog.vaultStats),
   agentGroups: merge(agentGroups, enBlog.agentGroups),
+  voyage: merge(voyage, enVoyage.voyage),
+  credits: merge(credits, enVoyage.credits),
+  gym: merge(gym, enGym.gym),
+  repos: mergeById(repos, enRepos.repos),
+  likes: merge(likes, enLikes.likes),
+  hki: merge(hki, enHki.hki),
+  wall: mergeById(wall, enHki.wall),
 }
 
 export const content = { id: indonesian, en: english }

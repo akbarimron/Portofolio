@@ -1,7 +1,7 @@
 
 // Penjelasan rinci untuk pop-up organisasi, asistensi, dan prestasi (kunci = id di
-// experience.js / awards.js). Isi teks diambil dari CV dan Portfolio; gambar bukti
-// masih contoh sementara (lihat proofs.js).
+// experience.js / awards.js). Isi teks diambil dari CV dan Portfolio; buktinya
+// foto dan pindaian asli.
 //   facts       pasangan label/nilai
 //   paragraphs  penjelasan
 //   points      rincian pekerjaan

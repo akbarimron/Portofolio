@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 
 // A tiny path router: a handful of pages do not need a library. Caddy already answers every
 // unknown path with index.html, so /karya, /kuliah and /blog/<slug> work on reload and when shared.
-export const routes = { home: '/', works: '/karya', college: '/kuliah', blog: '/blog' }
+export const routes = { home: '/', works: '/karya', college: '/kuliah', blog: '/blog', gym: '/kalistenik' }
 const known = new Set(Object.values(routes))
 const postPath = /^\/blog\/[a-z0-9-]+$/
 
@@ -27,8 +27,8 @@ const current = () => {
 
 export const usePath = () => useSyncExternalStore(subscribe, current)
 
-// Scroll to `#id` once the new page has rendered it (it may mount a frame or two later).
-export function scrollToHash(hash, tries = 30) {
+// Scroll to `#id` once the new page has rendered it (its code may still be on the way).
+export function scrollToHash(hash, tries = 120) {
   const el = hash && document.getElementById(decodeURIComponent(hash.slice(1)))
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   else if (tries > 0) setTimeout(() => scrollToHash(hash, tries - 1), 50)

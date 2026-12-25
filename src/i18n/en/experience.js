@@ -5,13 +5,13 @@ export const experience = {
   asrama: { title: 'Communication and Information (Kominfo) Division, Dormitory Cabinet', org: 'UPI Bumi Siliwangi Student Dormitory', text: 'Managing publications, social media, and event documentation for the dormitory cabinet, including video and aftermovie production.' },
   dpm: { title: 'Aspiration Body, DPM KEMAKOM', org: 'Student Representative Council, UPI Computer Science', text: 'Carrying out the legislative function, overseeing the student executive’s work, and channelling department students’ aspirations transparently and accountably.' },
   sd: { meta: 'Lab assistant', title: 'Data Structures Lab Assistant', org: 'FPMIPA UPI, algorithms and pointer operations', text: 'Guiding 70+ students through pointer dereferencing, dynamic memory allocation in C/C++, Tree and Graph structures, and Big-O complexity analysis.' },
-  mat: { meta: 'Course assistant', title: 'Informatics Mathematics & Calculus Assistant', org: 'FPMIPA UPI, propositional logic, graphs, differentiation', text: 'Covering boolean algebra, graph theory for network modelling, and differential calculus as a foundation for machine learning.' },
+  mat: { meta: 'Course assistant', title: 'Informatics Mathematics and Calculus Assistant', org: 'FPMIPA UPI, propositional logic, graphs, differentiation', text: 'Covering boolean algebra, graph theory for network modelling, and differential calculus as a foundation for machine learning.' },
   db: { meta: 'Lab assistant', title: 'Database Lab Assistant', org: 'FPMIPA UPI, relational modelling', text: 'Supporting SQL query optimisation and database normalisation.' },
   inkart: { meta: 'Research', title: 'inkART Research Assistant', text: 'Creating 2D character assets for unplugged learning media.' },
   mentor: { meta: 'Dormitory', title: 'UPI Student Dormitory Mentor', org: 'Character, leadership, and academic guidance', text: 'Helping new students build academic habits, monitoring study progress, and leading tutoring sessions at the campus dormitory.' },
 }
 
-export const filters = [{ label: 'All' }, { label: 'Organisations' }, { label: 'Assistantships & mentoring' }]
+export const filters = [{ label: 'All' }, { label: 'Organisations' }, { label: 'Assistantships and mentoring' }]
 
 export const featuredAward = {
   year: 'Active',

@@ -1,4 +1,5 @@
-// Contact form backend for the self-hosted site (hibareit.my.id).
+// Small backend for the self-hosted site (hibareit.my.id): the contact form, and GET /api/github
+// (contribution calendar, see github.mjs).
 // Caddy forwards POST /api/contact here; the Vercel-style handler in api/contact.js
 // does the validation and the Gmail sending, this file only adapts Node's http
 // request/response to it and adds a per-IP rate limit.
@@ -6,6 +7,7 @@
 // Env: GMAIL_USER, GMAIL_APP_PASSWORD, optional CONTACT_TO (see api/contact.js), PORT (3000)
 import http from 'node:http'
 import handler from '../api/contact.js'
+import { github } from './github.mjs'
 
 const PORT = Number(process.env.PORT) || 3000
 const MAX_BODY = 20_000
@@ -30,6 +32,16 @@ const server = http.createServer((req, res) => {
     res.end(JSON.stringify(obj))
   }
   if (req.url === '/healthz') return send(200, { ok: true })
+  if (req.url.split('?')[0] === '/api/github') {
+    github().then((d) => {
+      if (!d) return send(502, { error: 'github_unreachable' })
+      res.statusCode = 200
+      res.setHeader('Content-Type', 'application/json; charset=utf-8')
+      res.setHeader('Cache-Control', 'public, max-age=1800')
+      res.end(JSON.stringify(d))
+    })
+    return
+  }
   if (!req.url.startsWith('/api/contact')) return send(404, { error: 'not_found' })
 
   const ip = req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket.remoteAddress

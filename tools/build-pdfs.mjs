@@ -1099,8 +1099,8 @@ const portfolioHtml = `<!DOCTYPE html>
 
     <div class="media-grid">
       <div class="media-tile">
-        <img src="${imgUri('/intro/intro-poster.webp')}" alt="Motion Intro" />
-        <div class="cap"><b>Motion Graphic Intro (30s)</b><span>After Effects · Intro Portofolio</span></div>
+        <img src="${imgUri('/intro/opening-45-poster.webp')}" alt="Video pembuka portofolio" />
+        <div class="cap"><b>Video Pembuka Portofolio (45 dtk)</b><span>Three.js dan Canvas · hibareit.my.id</span></div>
       </div>
       <div class="media-tile">
         <img src="${imgUri('/images/porto/3d-asrama-depan.webp')}" alt="3D Gedung Asrama UPI" />
@@ -1145,7 +1145,7 @@ const portfolioHtml = `<!DOCTYPE html>
       <div class="panel">
         <h4>Motion Graphic (9+ Karya)</h4>
         <ul class="mini-list">
-          <li><a href="https://hibareit.my.id/karya">Motion Graphic Intro Portofolio (30 dtk)</a><span class="yr">Sorotan</span></li>
+          <li><a href="https://hibareit.my.id/karya">Video Pembuka Portofolio (45 dtk)</a><span class="yr">Sorotan</span></li>
           <li><a href="https://youtu.be/z1a8KZ65usI">Video Luaran Akhir RECLAIM (PKM-VGK)</a></li>
           <li><a href="https://youtu.be/CODfqjJPLc0">Animated Storytelling (DIMASTI 2025)</a></li>
           <li><a href="https://youtu.be/S2QkIUqsNEk">Logo Entrance DPM KEMAKOM UPI 2025</a></li>

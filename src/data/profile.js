@@ -1,7 +1,7 @@
 export const profile = {
   first: 'Muhamad',
   last: 'Akbar Imron',
-  role: 'Web & Software Developer, Motion Designer, Video Editor, 3D Artist',
+  role: 'Web dan Software Developer, Motion Designer, Video Editor, 3D Artist',
   summary:
     'Saya membangun website dan software, lalu menghidupkannya lewat motion graphic, video, dan desain 3D. Mahasiswa Pendidikan Ilmu Komputer UPI, Bandung.',
   email: 'akbarimrons@gmail.com',
@@ -10,8 +10,8 @@ export const profile = {
   links: {
     Instagram: 'https://instagram.com/akbar_diy',
     LinkedIn: 'https://www.linkedin.com/in/muhamad-akbar-imron-31196131a/',
-    GitHub: '',
-    'Itch.io': '',
+    GitHub: 'https://github.com/akbarimron',
+    'Itch.io': 'https://hibareit.itch.io',
   },
 }
 
