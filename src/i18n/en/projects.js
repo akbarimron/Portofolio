@@ -34,9 +34,9 @@ export const projects = {
     period: 'Dec 2026',
     text: 'A daily app I built for my own use: activity logged by the half hour, a money planner, a weekly schedule, and a to-do list. The source is on GitHub as an empty template. The data in these screenshots is sample data.',
     highlights: [
-      'One sentence is enough to log something, such as "bakso 10rb bca" or "tidur 22-5, kuliah 8-10" (the app speaks Indonesian). The parser is hand-written and works without AI.',
+      'One sentence is enough to log something, such as "lunch 25k cash" or "sleep 10pm-5am, class 8-10". The parser is hand-written, reads English and Indonesian, and works without AI.',
       'Schedule blocks, tasks, and hours all drag the same way. Anything without a settled time can be parked first or sent back to the list.',
-      'Keeps working offline. Changes are stored on the device and sent once the connection returns.',
+      'The interface switches between English and Indonesian, also offline. Changes made without a connection are stored on the device and sent once it returns.',
       'The planner works out what is truly free to spend after obligations are set aside, and a safe amount for today.',
       'Sign-in uses a password and an authenticator code. The to-do list has its own address that can only see tasks.',
     ],

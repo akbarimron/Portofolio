@@ -49,7 +49,7 @@ export const projects = [
     highlights: [
       'Satu kalimat cukup untuk mencatat, misalnya "bakso 10rb bca" atau "tidur 22-5, kuliah 8-10". Pembaca kalimatnya ditulis sendiri dan jalan tanpa AI.',
       'Jadwal, tugas, dan jam bisa diseret dengan satu gerakan yang sama. Kegiatan yang belum pasti waktunya bisa diparkir dulu atau dikembalikan ke daftar.',
-      'Tetap terbuka saat luring. Perubahan disimpan di perangkat, lalu dikirim begitu tersambung lagi.',
+      'Tampilannya bisa berbahasa Indonesia atau Inggris, juga saat luring. Perubahan tanpa internet disimpan di perangkat, lalu dikirim begitu tersambung lagi.',
       'Planner menghitung uang yang benar-benar bebas setelah kewajiban disisihkan dan batas aman untuk hari ini.',
       'Login dengan kata sandi dan kode autentikator. Todolist punya alamat sendiri yang hanya bisa melihat tugas.',
     ],
