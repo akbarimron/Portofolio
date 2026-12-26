@@ -29,6 +29,31 @@ export const projects = {
       { title: 'User profile, band stats, and session history' },
     ],
   },
+  schedule: {
+    short: 'Hours, money, class schedule, and to-dos in one app you can install on a phone or laptop.',
+    period: 'Dec 2026',
+    text: 'A daily app I built for my own use: activity logged by the half hour, a money planner, a weekly schedule, and a to-do list. The source is on GitHub as an empty template. The data in these screenshots is sample data.',
+    highlights: [
+      'One sentence is enough to log something, such as "bakso 10rb bca" or "tidur 22-5, kuliah 8-10" (the app speaks Indonesian). The parser is hand-written and works without AI.',
+      'Schedule blocks, tasks, and hours all drag the same way. Anything without a settled time can be parked first or sent back to the list.',
+      'Keeps working offline. Changes are stored on the device and sent once the connection returns.',
+      'The planner works out what is truly free to spend after obligations are set aside, and a safe amount for today.',
+      'Sign-in uses a password and an authenticator code. The to-do list has its own address that can only see tasks.',
+    ],
+    stackGroups: R({
+      Frontend: ['React 19', 'TypeScript', 'CSS', 'Vite'],
+      'Backend and data': ['Node.js', 'SQLite'],
+      App: ['PWA', 'Service Worker'],
+    }),
+    links: [{ label: 'Template on GitHub' }],
+    shots: [
+      { title: 'Weekly schedule with the parking spot and task list' },
+      { title: 'The Today page' },
+      { title: 'A month of hours on one grid' },
+      { title: 'Planner: free money and the safe amount for today' },
+      { title: 'On a phone, dark theme' },
+    ],
+  },
   'aragonica-web': {
     short: "Aragonica's promo site: a 3D ship that comes apart into its pieces as you scroll.",
     title: 'Aragonica Expedition (web)',

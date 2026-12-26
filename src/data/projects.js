@@ -40,6 +40,35 @@ export const projects = [
     ],
   },
   {
+    id: 'schedule',
+    title: 'Schedule',
+    short: 'Jam, uang, jadwal kuliah, dan todolist dalam satu aplikasi yang bisa dipasang di HP dan laptop.',
+    role: 'Fullstack Developer',
+    period: 'Des 2026',
+    text: 'Aplikasi harian yang saya buat untuk dipakai sendiri: catatan kegiatan per setengah jam, planner uang, jadwal minggu, dan todolist. Kode sumbernya tersedia sebagai template kosong di GitHub. Data di gambar ini hanya contoh.',
+    highlights: [
+      'Satu kalimat cukup untuk mencatat, misalnya "bakso 10rb bca" atau "tidur 22-5, kuliah 8-10". Pembaca kalimatnya ditulis sendiri dan jalan tanpa AI.',
+      'Jadwal, tugas, dan jam bisa diseret dengan satu gerakan yang sama. Kegiatan yang belum pasti waktunya bisa diparkir dulu atau dikembalikan ke daftar.',
+      'Tetap terbuka saat luring. Perubahan disimpan di perangkat, lalu dikirim begitu tersambung lagi.',
+      'Planner menghitung uang yang benar-benar bebas setelah kewajiban disisihkan dan batas aman untuk hari ini.',
+      'Login dengan kata sandi dan kode autentikator. Todolist punya alamat sendiri yang hanya bisa melihat tugas.',
+    ],
+    stackGroups: {
+      Frontend: ['React 19', 'TypeScript', 'CSS', 'Vite'],
+      'Backend dan data': ['Node.js', 'SQLite'],
+      Aplikasi: ['PWA', 'Service Worker'],
+    },
+    image: 'schedule-college',
+    links: [{ href: 'https://github.com/akbarimron/schedule', label: 'Template di GitHub' }],
+    shots: [
+      { image: 'schedule-college', title: 'Jadwal minggu dengan tempat parkir dan daftar tugas' },
+      { image: 'schedule-hari-ini', title: 'Halaman Hari ini' },
+      { image: 'schedule-habit-bulan', title: 'Kisi jam selama sebulan' },
+      { image: 'schedule-planner', title: 'Planner: uang bebas dan batas aman hari ini' },
+      { image: 'schedule-hp', title: 'Tampilan di HP, tema gelap' },
+    ],
+  },
+  {
     id: 'palta67',
     kind: 'game',
     title: 'PALTA67: Anti-Gambling EduSim',
@@ -452,7 +481,7 @@ export const projects = [
 
 // Urutan tampil di deck proyek beranda
 const order = [
-  'speakprep', 'aragonica', 'codegarage', 'micro', 'kulityea', 'aragonica-web', 'quickchat', 'palta67',
+  'speakprep', 'aragonica', 'schedule', 'codegarage', 'micro', 'kulityea', 'aragonica-web', 'quickchat', 'palta67',
   'litabmas', 'dppm', 'penaguru', 'studyduel', 'multiverse', 'grimoire', 'room404', 'homeserver',
 ]
 const rank = (p) => (order.includes(p.id) ? order.indexOf(p.id) : order.length)
